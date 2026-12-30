@@ -21,6 +21,7 @@ interface SiteListTabProps {
   onSelectSite: (site: Site) => void;
   hasInWishlist: (id: string) => boolean;
   onToggleWishlist: (id: string) => void;
+  isMobilePeek?: boolean;
 }
 
 const ACCESS_TONE: Record<Site['accessStatus'], string> = {
@@ -50,17 +51,22 @@ export function SiteListTab({
   onSelectSite,
   hasInWishlist,
   onToggleWishlist,
+  isMobilePeek = false,
 }: SiteListTabProps) {
   return (
     <div className="flex h-full flex-col">
-      {/* Compact Filter Strip */}
-      <div className="shrink-0 space-y-2 border-b border-stone-900/10 px-3.5 pb-3 pt-2 dark:border-white/10">
-        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+      {/* Compact Filter Strip (hidden on mobile while in peek state so the first card peeks cleanly) */}
+      <div
+        className={`shrink-0 space-y-2 border-b border-stone-900/10 px-3.5 pb-3 pt-2 dark:border-white/10 ${
+          isMobilePeek ? 'hidden md:block' : 'block'
+        }`}
+      >
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pr-7 [mask-image:linear-gradient(to_right,black_88%,transparent)]">
           <button
             type="button"
             onClick={() => onSelectCategory('all')}
             aria-pressed={selectedCategory === 'all'}
-            className={`h-8 shrink-0 rounded-full px-3 text-xs font-semibold transition-colors ${
+            className={`min-h-[44px] shrink-0 rounded-full px-3.5 text-xs font-semibold transition-colors md:min-h-0 md:h-8 md:px-3 ${
               selectedCategory === 'all'
                 ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-obsidian-950'
                 : 'border border-stone-900/10 bg-white/60 text-stone-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-300 dark:hover:bg-white/10'
@@ -74,7 +80,7 @@ export function SiteListTab({
               type="button"
               onClick={() => onSelectCategory(cat.id)}
               aria-pressed={selectedCategory === cat.id}
-              className={`h-8 shrink-0 rounded-full px-3 text-xs font-semibold transition-colors ${
+              className={`min-h-[44px] shrink-0 rounded-full px-3.5 text-xs font-semibold transition-colors md:min-h-0 md:h-8 md:px-3 ${
                 selectedCategory === cat.id
                   ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-obsidian-950'
                   : 'border border-stone-900/10 bg-white/60 text-stone-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-300 dark:hover:bg-white/10'
@@ -91,7 +97,7 @@ export function SiteListTab({
               type="button"
               onClick={onToggleFree}
               aria-pressed={freeOnly}
-              className={`flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-all ${
+              className={`flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all md:min-h-0 md:h-8 md:rounded-lg md:px-2.5 ${
                 freeOnly
                   ? 'border-emerald-500/50 bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
                   : 'border-stone-900/10 bg-white/50 text-stone-600 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-300'
@@ -104,7 +110,7 @@ export function SiteListTab({
               type="button"
               onClick={onToggleWalking}
               aria-pressed={walkingOnly}
-              className={`flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-all ${
+              className={`flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all md:min-h-0 md:h-8 md:rounded-lg md:px-2.5 ${
                 walkingOnly
                   ? 'border-emerald-500/50 bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
                   : 'border-stone-900/10 bg-white/50 text-stone-600 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-300'
@@ -116,16 +122,16 @@ export function SiteListTab({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] text-stone-500 dark:text-stone-400">
+            <span className="font-mono text-xs text-stone-600 dark:text-stone-400">
               {sites.length}/{totalCount}
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={onResetFilters}
-                className="flex h-7 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/10 dark:text-champagne-400"
+                className="flex min-h-[44px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-amber-700 hover:bg-amber-500/10 dark:text-champagne-400 md:min-h-0 md:h-7 md:px-2"
               >
-                <RotateCcw className="h-3 w-3" />
+                <RotateCcw className="h-3.5 w-3.5" />
                 Reset
               </button>
             )}
@@ -134,7 +140,7 @@ export function SiteListTab({
       </div>
 
       {/* Site Cards List */}
-      <div className="thin-scroll flex-1 space-y-2.5 overflow-y-auto p-3.5">
+      <div className="thin-scroll flex-1 space-y-2.5 overflow-y-auto p-3.5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         {sites.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-stone-900/15 p-6 text-center text-sm text-stone-500 dark:border-white/15 dark:text-stone-400">
             Tidak ada situs yang cocok dengan filter ini.
@@ -173,7 +179,7 @@ export function SiteListTab({
                 }`}
               >
                 {/* Thumbnail */}
-                <div className="relative h-[78px] w-[78px] shrink-0 overflow-hidden rounded-xl border border-stone-900/10 dark:border-white/10">
+                <div className="relative h-[82px] w-[82px] shrink-0 overflow-hidden rounded-xl border border-stone-900/10 dark:border-white/10">
                   <img
                     src={photos[site.id]}
                     alt={site.nameId}
@@ -181,7 +187,7 @@ export function SiteListTab({
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <span
-                    className="absolute left-1.5 top-1.5 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shadow"
+                    className="absolute left-1.5 top-1.5 rounded-md px-1.5 py-0.5 font-mono text-xs font-bold leading-none text-white shadow"
                     style={{ backgroundColor: zone.color }}
                   >
                     {site.index}
@@ -192,7 +198,7 @@ export function SiteListTab({
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="truncate text-sm font-bold leading-snug">{site.nameId}</h3>
+                      <h3 className="line-clamp-2 text-sm font-bold leading-snug">{site.nameId}</h3>
                       <p
                         className="font-arabic truncate text-sm text-emerald-700 dark:text-champagne-300"
                         lang="ar"
@@ -211,23 +217,23 @@ export function SiteListTab({
                       }}
                       title={inWishlist ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist & Rute'}
                       aria-label={inWishlist ? `Hapus ${site.nameId} dari Wishlist` : `Tambah ${site.nameId} ke Wishlist`}
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                         inWishlist
                           ? 'border-emerald-500 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-obsidian-950'
-                          : 'border-stone-900/12 bg-white/70 text-stone-700 hover:border-emerald-500 hover:text-emerald-700 dark:border-white/15 dark:bg-white/5 dark:text-stone-200 dark:hover:border-champagne-400 dark:hover:text-champagne-300'
+                          : 'border-stone-900/15 bg-white/70 text-stone-700 hover:border-emerald-500 hover:text-emerald-700 dark:border-white/15 dark:bg-white/5 dark:text-stone-200 dark:hover:border-champagne-400 dark:hover:text-champagne-300'
                       }`}
                     >
-                      {inWishlist ? <Check className="h-4 w-4 stroke-[2.5]" /> : <Plus className="h-4 w-4" />}
+                      {inWishlist ? <Check className="h-4 w-4 stroke-[2.5]" /> : <Plus className="h-5 w-5" />}
                     </motion.button>
                   </div>
 
-                  <div className="mt-1.5 flex flex-wrap items-center gap-1">
-                    <span className="inline-flex items-center gap-1 rounded-md border border-stone-900/10 bg-stone-900/5 px-1.5 py-0.5 font-mono text-[10px] font-semibold dark:border-white/10 dark:bg-white/5">
-                      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: zone.color }} />
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-md border border-stone-900/10 bg-stone-900/5 px-2 py-0.5 font-mono text-xs font-semibold dark:border-white/10 dark:bg-white/5">
+                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: zone.color }} />
                       {zone.code}
                     </span>
                     <span
-                      className={`rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                      className={`rounded-md border px-2 py-0.5 font-mono text-xs font-semibold ${
                         site.costType === 'free'
                           ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
                           : 'border-amber-500/30 bg-amber-500/15 text-amber-800 dark:text-champagne-300'
@@ -235,7 +241,7 @@ export function SiteListTab({
                     >
                       {site.costLabel}
                     </span>
-                    <span className={`truncate rounded-md border px-1.5 py-0.5 text-[10px] font-medium ${ACCESS_TONE[site.accessStatus]}`}>
+                    <span className={`rounded-md border px-2 py-0.5 text-xs font-medium leading-snug ${ACCESS_TONE[site.accessStatus]}`}>
                       {site.accessBadge}
                     </span>
                   </div>

@@ -10,12 +10,15 @@ import {
   Tags,
 } from 'lucide-react';
 import type { GeoStatus } from '../hooks/useGeolocation';
+import type { BottomSheetSnap } from '../types';
 
 interface MapControlsProps {
   geoStatus: GeoStatus;
   hasActiveRoute: boolean;
   showLabels: boolean;
   is3D: boolean;
+  sheetSnap: BottomSheetSnap;
+  hasDetailOpen: boolean;
   onLocateMe: () => void;
   onFitView: () => void;
   onToggleLabels: () => void;
@@ -29,6 +32,8 @@ export function MapControls({
   hasActiveRoute,
   showLabels,
   is3D,
+  sheetSnap,
+  hasDetailOpen,
   onLocateMe,
   onFitView,
   onToggleLabels,
@@ -39,9 +44,16 @@ export function MapControls({
   const btnBase =
     'group relative flex h-11 w-11 items-center justify-center rounded-xl transition-all active:scale-95';
 
+  // Hide controls cleanly on mobile whenever the bottom sheet expands beyond peek or detail sheet is open
+  const hideOnMobile = sheetSnap !== 'peek' || hasDetailOpen;
+
   return (
     <div
-      className="pointer-events-auto fixed bottom-28 right-3 z-20 flex flex-col gap-2 md:bottom-6 md:right-5"
+      className={`fixed bottom-[calc(24dvh+12px)] right-3 z-20 flex flex-col gap-2 transition-all duration-200 md:bottom-6 md:right-5 md:translate-y-0 md:opacity-100 md:pointer-events-auto ${
+        hideOnMobile
+          ? 'pointer-events-none translate-y-2 opacity-0'
+          : 'pointer-events-auto translate-y-0 opacity-100'
+      }`}
       aria-label="Kontrol peta"
     >
       <div className="glass-panel flex flex-col gap-1 rounded-2xl p-1.5">

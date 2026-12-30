@@ -100,7 +100,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
   const getPadding = (): google.maps.Padding => {
     const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768;
     return {
-      top: isDesktop ? 92 : 118,
+      top: isDesktop ? 92 : 148,
       right: 68,
       bottom: isDesktop ? 64 : 210,
       left: isDesktop && sidebarOpen ? 420 : 28,

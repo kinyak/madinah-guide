@@ -56,7 +56,7 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<SidebarTab>('explore');
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [sheetSnap, setSheetSnap] = useState<BottomSheetSnap>('half');
+  const [sheetSnap, setSheetSnap] = useState<BottomSheetSnap>('peek');
   const [costModalOpen, setCostModalOpen] = useState(false);
 
   // Map visual controls
@@ -455,6 +455,7 @@ export default function App() {
             onToggleWishlist={(id) => {
               wishlist.toggleStop(id);
             }}
+            isMobilePeek={sheetSnap === 'peek'}
           />
         )}
 
@@ -522,6 +523,8 @@ export default function App() {
           routeTitle={activeCuratedRoute.title}
           stops={activeRouteStops}
           currentIndex={guidedStopIndex}
+          sheetSnap={sheetSnap}
+          hasDetailOpen={Boolean(selectedSite)}
           onSelectIndex={handleGuidedIndex}
           onExit={handleExitRoute}
         />
@@ -533,6 +536,8 @@ export default function App() {
         hasActiveRoute={Boolean(computedRoute)}
         showLabels={showLabels}
         is3D={is3D}
+        sheetSnap={sheetSnap}
+        hasDetailOpen={Boolean(selectedSite)}
         onLocateMe={handleLocateMe}
         onFitView={handleFitView}
         onToggleLabels={() => setShowLabels((v) => !v)}

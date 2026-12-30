@@ -96,7 +96,7 @@ export function WishlistTab({
             type="button"
             onClick={() => onChangeTravelMode('WALKING')}
             aria-pressed={travelMode === 'WALKING'}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all md:min-h-0 md:h-9 ${
               travelMode === 'WALKING'
                 ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-obsidian-950'
                 : 'text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white'
@@ -109,7 +109,7 @@ export function WishlistTab({
             type="button"
             onClick={() => onChangeTravelMode('DRIVING')}
             aria-pressed={travelMode === 'DRIVING'}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all md:min-h-0 md:h-9 ${
               travelMode === 'DRIVING'
                 ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-obsidian-950'
                 : 'text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white'
@@ -125,7 +125,7 @@ export function WishlistTab({
           type="button"
           onClick={onToggleGpsOrigin}
           aria-pressed={useGpsOrigin}
-          className={`flex h-10 w-full items-center justify-between rounded-xl border px-3 text-xs font-semibold transition-all ${
+          className={`flex min-h-[44px] w-full items-center justify-between rounded-xl border px-3 text-xs font-semibold transition-all md:min-h-0 md:h-10 ${
             useGpsOrigin
               ? 'border-sky-500/50 bg-sky-500/15 text-sky-700 dark:text-sky-300'
               : 'border-stone-900/10 bg-white/50 text-stone-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-300'
@@ -139,13 +139,13 @@ export function WishlistTab({
             )}
             Mulai dari Lokasi Saya (GPS)
           </span>
-          <span className="font-mono text-[10px] uppercase">
+          <span className="font-mono text-xs uppercase">
             {useGpsOrigin ? (userCoords ? 'Aktif' : 'Mencari...') : 'Mati'}
           </span>
         </button>
 
         {geoError && (
-          <p className="flex items-start gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-snug text-amber-800 dark:text-amber-300">
+          <p className="flex items-start gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs leading-snug text-amber-800 dark:text-amber-300">
             <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>{geoError}</span>
           </p>
@@ -158,7 +158,7 @@ export function WishlistTab({
               type="button"
               disabled={stops.length < 2 || isRouting}
               onClick={onOptimize}
-              className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl border border-amber-600/30 bg-amber-500/12 px-2.5 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/20 disabled:opacity-40 dark:border-champagne-400/30 dark:bg-champagne-400/15 dark:text-champagne-300"
+              className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-amber-600/30 bg-amber-500/12 px-2.5 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/20 disabled:opacity-40 dark:border-champagne-400/30 dark:bg-champagne-400/15 dark:text-champagne-300 md:min-h-0 md:h-9"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Optimalkan Urutan
@@ -168,7 +168,7 @@ export function WishlistTab({
               type="button"
               onClick={handleShare}
               title="Salin tautan rute"
-              className="flex h-9 items-center gap-1 rounded-xl border border-stone-900/10 bg-white/60 px-2.5 text-xs font-semibold text-stone-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-200"
+              className="flex min-h-[44px] items-center gap-1 rounded-xl border border-stone-900/10 bg-white/60 px-3 text-xs font-semibold text-stone-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-200 md:min-h-0 md:h-9 md:px-2.5"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Share2 className="h-3.5 w-3.5" />}
               {copied ? 'Tersalin' : 'Bagikan'}
@@ -179,16 +179,16 @@ export function WishlistTab({
               onClick={onClearWishlist}
               title="Kosongkan wishlist"
               aria-label="Kosongkan wishlist"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-500/25 bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 dark:text-rose-300"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-rose-500/25 bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 dark:text-rose-300 md:h-9 md:w-9"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 className="h-4 w-4 md:h-3.5 md:w-3.5" />
             </button>
           </div>
         )}
       </div>
 
       {/* Scrollable Body */}
-      <div className="thin-scroll flex-1 space-y-3 overflow-y-auto p-3.5">
+      <div className="thin-scroll flex-1 space-y-3 overflow-y-auto p-3.5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         {stops.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-stone-900/15 p-5 text-center dark:border-white/15">
             <Route className="mx-auto h-8 w-8 text-emerald-600/70 dark:text-champagne-400/80" />
@@ -200,14 +200,14 @@ export function WishlistTab({
               <button
                 type="button"
                 onClick={onBrowseExplore}
-                className="h-10 rounded-xl bg-emerald-600 text-xs font-semibold text-white dark:bg-emerald-500 dark:text-obsidian-950"
+                className="min-h-[44px] rounded-xl bg-emerald-600 text-xs font-semibold text-white dark:bg-emerald-500 dark:text-obsidian-950 md:h-10 md:min-h-0"
               >
                 Pilih dari 28 Situs
               </button>
               <button
                 type="button"
                 onClick={onBrowseCurated}
-                className="h-10 rounded-xl border border-stone-900/15 text-xs font-semibold dark:border-white/15"
+                className="min-h-[44px] rounded-xl border border-stone-900/15 text-xs font-semibold dark:border-white/15 md:h-10 md:min-h-0"
               >
                 Lihat 5 Rute Kurasi
               </button>
@@ -219,7 +219,7 @@ export function WishlistTab({
             {(computedRoute || isRouting) && (
               <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3 dark:border-emerald-400/25 dark:bg-emerald-500/10">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                     Ringkasan Rute Real-Time
                   </span>
                   {isRouting && <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-500" />}
@@ -232,24 +232,24 @@ export function WishlistTab({
                         <p className="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400">
                           {formatDistance(computedRoute.totalDistanceMeters)}
                         </p>
-                        <p className="text-[10px] text-stone-500 dark:text-stone-400">Total Jarak</p>
+                        <p className="text-xs text-stone-600 dark:text-stone-400">Total Jarak</p>
                       </div>
                       <div className="rounded-xl bg-white/70 p-2 text-center dark:bg-obsidian-950/60">
                         <p className="font-mono text-sm font-bold text-amber-700 dark:text-champagne-400">
                           {formatDuration(computedRoute.totalDurationSeconds)}
                         </p>
-                        <p className="text-[10px] text-stone-500 dark:text-stone-400">
+                        <p className="text-xs text-stone-600 dark:text-stone-400">
                           {travelMode === 'WALKING' ? 'Jalan Kaki' : 'Berkendara'}
                         </p>
                       </div>
                       <div className="rounded-xl bg-white/70 p-2 text-center dark:bg-obsidian-950/60">
                         <p className="font-mono text-sm font-bold">{stops.length}</p>
-                        <p className="text-[10px] text-stone-500 dark:text-stone-400">Titik Situs</p>
+                        <p className="text-xs text-stone-600 dark:text-stone-400">Titik Situs</p>
                       </div>
                     </div>
 
                     {computedRoute.isFallbackGeodesic && computedRoute.fallbackNotice && (
-                      <p className="mt-2 rounded-lg bg-amber-500/15 px-2.5 py-1.5 text-[11px] leading-snug text-amber-800 dark:text-amber-300">
+                      <p className="mt-2 rounded-lg bg-amber-500/15 px-2.5 py-1.5 text-xs leading-snug text-amber-800 dark:text-amber-300">
                         {computedRoute.fallbackNotice}
                       </p>
                     )}
@@ -260,7 +260,7 @@ export function WishlistTab({
                   href={exportUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2.5 flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:text-obsidian-950 dark:hover:bg-emerald-400"
+                  className="mt-2.5 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:text-obsidian-950 dark:hover:bg-emerald-400 md:h-10 md:min-h-0"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Buka Navigasi di Google Maps
@@ -270,7 +270,7 @@ export function WishlistTab({
 
             {/* Reorderable Stops */}
             <div>
-              <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+              <p className="mb-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
                 Urutan Kunjungan (Seret atau Panah)
               </p>
 
@@ -307,10 +307,10 @@ export function WishlistTab({
                         onClick={() => onSelectSite(site)}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <p className="truncate text-xs font-bold">{site.nameId}</p>
-                        <p className="flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-stone-400">
-                          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: zone.color }} />
-                          <span className="font-mono text-[10px]">{zone.code}</span>
+                        <p className="line-clamp-2 text-xs font-bold leading-snug">{site.nameId}</p>
+                        <p className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
+                          <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: zone.color }} />
+                          <span className="font-mono text-xs">{zone.code}</span>
                           <span className="font-arabic truncate text-xs text-emerald-700 dark:text-champagne-300" lang="ar" dir="rtl">
                             {site.arabic}
                           </span>
@@ -323,7 +323,7 @@ export function WishlistTab({
                           disabled={idx === 0}
                           onClick={() => onMoveStop(idx, idx - 1)}
                           aria-label={`Naikkan ${site.nameId}`}
-                          className="flex h-8 w-7 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-900/5 disabled:opacity-30 dark:text-stone-400 dark:hover:bg-white/10"
+                          className="flex h-10 w-8 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-900/5 disabled:opacity-30 dark:text-stone-400 dark:hover:bg-white/10 md:h-8 md:w-7"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -332,7 +332,7 @@ export function WishlistTab({
                           disabled={idx === stops.length - 1}
                           onClick={() => onMoveStop(idx, idx + 1)}
                           aria-label={`Turunkan ${site.nameId}`}
-                          className="flex h-8 w-7 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-900/5 disabled:opacity-30 dark:text-stone-400 dark:hover:bg-white/10"
+                          className="flex h-10 w-8 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-900/5 disabled:opacity-30 dark:text-stone-400 dark:hover:bg-white/10 md:h-8 md:w-7"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -340,7 +340,7 @@ export function WishlistTab({
                           type="button"
                           onClick={() => onRemoveStop(site.id)}
                           aria-label={`Hapus ${site.nameId}`}
-                          className="flex h-8 w-7 items-center justify-center rounded-lg text-rose-600 hover:bg-rose-500/10 dark:text-rose-400"
+                          className="flex h-10 w-8 items-center justify-center rounded-lg text-rose-600 hover:bg-rose-500/10 dark:text-rose-400 md:h-8 md:w-7"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -354,7 +354,7 @@ export function WishlistTab({
             {/* Per-Leg Breakdown */}
             {computedRoute && computedRoute.legs.length > 0 && (
               <div>
-                <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                <p className="mb-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
                   Segmen Perjalanan (Ketuk untuk Sorot di Peta)
                 </p>
                 <div className="space-y-1.5">
@@ -365,7 +365,7 @@ export function WishlistTab({
                         key={`${leg.fromId}-${leg.toId}-${idx}`}
                         type="button"
                         onClick={() => onSelectLeg(idx)}
-                        className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-all ${
+                        className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-all md:min-h-0 ${
                           active
                             ? 'border-champagne-400 bg-amber-500/15 dark:bg-champagne-400/15'
                             : 'border-stone-900/10 bg-white/55 hover:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.07]'
@@ -373,13 +373,13 @@ export function WishlistTab({
                       >
                         <div className="min-w-0 flex-1">
                           <p className="flex items-center gap-1 truncate font-semibold">
-                            <MapPin className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                             <span className="truncate">{leg.fromName}</span>
                             <span className="text-stone-400">→</span>
                             <span className="truncate">{leg.toName}</span>
                           </p>
                         </div>
-                        <span className="shrink-0 font-mono text-[11px] font-semibold text-emerald-700 dark:text-champagne-300">
+                        <span className="shrink-0 font-mono text-xs font-semibold text-emerald-700 dark:text-champagne-300">
                           {leg.distanceText} · {leg.durationText}
                         </span>
                       </button>

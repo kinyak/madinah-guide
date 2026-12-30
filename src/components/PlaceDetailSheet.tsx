@@ -82,7 +82,7 @@ export function PlaceDetailSheet({
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
           transition={{ type: 'spring', stiffness: 360, damping: 30 }}
           aria-label={`Detail ${site.nameId}`}
-          className={`glass-panel pointer-events-auto fixed bottom-3 left-3 right-3 z-30 flex max-h-[80dvh] flex-col overflow-hidden rounded-3xl md:bottom-4 md:top-[122px] md:max-h-none md:w-[400px] xl:top-[76px] ${
+          className={`glass-panel pointer-events-auto fixed bottom-3 left-3 right-3 z-[35] flex max-h-[82dvh] flex-col overflow-hidden rounded-3xl md:bottom-4 md:top-[128px] md:max-h-none md:w-[400px] xl:top-[76px] ${
             sidebarOpen ? 'md:left-[414px] md:right-auto' : 'md:left-16 md:right-auto'
           }`}
         >
@@ -93,13 +93,13 @@ export function PlaceDetailSheet({
 
             <div className="absolute left-3.5 top-3.5 flex items-center gap-1.5">
               <span
-                className="rounded-lg px-2 py-0.5 font-mono text-[11px] font-bold text-white shadow"
+                className="rounded-lg px-2 py-0.5 font-mono text-xs font-bold text-white shadow"
                 style={{ backgroundColor: zone.color }}
               >
                 {zone.code} · {site.index}
               </span>
               <span
-                className={`rounded-lg px-2 py-0.5 font-mono text-[11px] font-semibold backdrop-blur-md ${
+                className={`rounded-lg px-2 py-0.5 font-mono text-xs font-semibold backdrop-blur-md ${
                   site.costType === 'free'
                     ? 'bg-emerald-500/85 text-obsidian-950'
                     : 'bg-champagne-400/90 text-obsidian-950'
@@ -113,7 +113,7 @@ export function PlaceDetailSheet({
               type="button"
               onClick={onClose}
               aria-label="Tutup detail situs"
-              className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-xl bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-black/75"
+              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-xl bg-black/55 text-white backdrop-blur-md transition-colors hover:bg-black/75"
             >
               <X className="h-5 w-5" />
             </button>
@@ -155,7 +155,7 @@ export function PlaceDetailSheet({
           </div>
 
           {/* Scrollable Historical & Adab Details */}
-          <div className="thin-scroll flex-1 space-y-4 overflow-y-auto p-4 text-sm">
+          <div className="thin-scroll flex-1 space-y-4 overflow-y-auto p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-sm">
             {/* Quick Metadata Strip */}
             <div className="space-y-1.5 rounded-2xl border border-stone-900/10 bg-stone-900/5 p-3 text-xs dark:border-white/10 dark:bg-white/[0.04]">
               <p className="flex items-center gap-2 font-medium">
@@ -163,18 +163,18 @@ export function PlaceDetailSheet({
                 <span>{site.distanceFromHaram}</span>
               </p>
               {userDistLabel && (
-                <p className="flex items-center gap-2 font-mono text-[11px] text-sky-700 dark:text-sky-300">
+                <p className="flex items-center gap-2 font-mono text-xs text-sky-700 dark:text-sky-300">
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   <span>{userDistLabel}</span>
                 </p>
               )}
               {prevStopDistLabel && (
-                <p className="flex items-center gap-2 font-mono text-[11px] text-amber-700 dark:text-champagne-300">
+                <p className="flex items-center gap-2 font-mono text-xs text-amber-700 dark:text-champagne-300">
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   <span>{prevStopDistLabel}</span>
                 </p>
               )}
-              <p className="font-mono text-[11px] text-stone-500 dark:text-stone-400">
+              <p className="font-mono text-xs text-stone-600 dark:text-stone-400">
                 {site.era} · {site.accessBadge}
               </p>
             </div>

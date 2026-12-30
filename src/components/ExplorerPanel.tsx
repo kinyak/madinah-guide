@@ -16,9 +16,9 @@ interface ExplorerPanelProps {
 }
 
 const SNAP_HEIGHT: Record<BottomSheetSnap, string> = {
-  peek: '98px',
-  half: '48dvh',
-  full: '84dvh',
+  peek: '24dvh',
+  half: '52dvh',
+  full: '86dvh',
 };
 
 const TABS: { id: SidebarTab; label: string; icon: typeof Compass }[] = [
@@ -78,7 +78,7 @@ export function ExplorerPanel({
               onChangeTab(tab.id);
               if (sheetSnap === 'peek') onChangeSnap('half');
             }}
-            className={`relative flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs font-semibold transition-colors ${
+            className={`relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-xs font-semibold transition-colors md:min-h-0 md:h-10 ${
               active
                 ? 'text-emerald-900 dark:text-obsidian-950'
                 : 'text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white'
@@ -88,13 +88,13 @@ export function ExplorerPanel({
               <motion.span
                 layoutId={`${idPrefix}-active-tab`}
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                className="absolute inset-0 rounded-xl bg-emerald-500/20 border border-emerald-500/40 dark:border-transparent dark:bg-gradient-to-r dark:from-emerald-400 dark:to-emerald-500"
+                className="absolute inset-0 rounded-xl border border-emerald-500/40 bg-emerald-500/20 dark:border-transparent dark:bg-gradient-to-r dark:from-emerald-400 dark:to-emerald-500"
               />
             )}
-            <Icon className="relative z-10 h-3.5 w-3.5" />
+            <Icon className="relative z-10 h-4 w-4 md:h-3.5 md:w-3.5" />
             <span className="relative z-10">{tab.label}</span>
             <span
-              className={`relative z-10 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+              className={`relative z-10 rounded-full px-1.5 py-0.5 font-mono text-xs font-bold md:text-[11px] ${
                 active
                   ? 'bg-emerald-700/15 text-emerald-900 dark:bg-obsidian-950/20 dark:text-obsidian-950'
                   : 'bg-stone-900/10 text-stone-600 dark:bg-white/10 dark:text-stone-300'
@@ -111,7 +111,7 @@ export function ExplorerPanel({
   return (
     <>
       {/* Desktop Collapsible Left Floating Sidebar */}
-      <aside className="pointer-events-none fixed bottom-4 left-3 top-[122px] z-20 hidden xl:top-[76px] md:flex">
+      <aside className="pointer-events-none fixed bottom-4 left-3 top-[128px] z-30 hidden xl:top-[76px] md:flex">
         <motion.div
           animate={{ x: sidebarOpen ? 0 : -404 }}
           transition={{ type: 'spring', stiffness: 340, damping: 32 }}
@@ -135,13 +135,13 @@ export function ExplorerPanel({
         </motion.div>
       </aside>
 
-      {/* Mobile Swipeable Bottom Sheet (Peek / Half / Full) */}
+      {/* Mobile Swipeable Bottom Sheet (Peek 24dvh / Half 52dvh / Full 86dvh) */}
       <motion.section
         aria-label="Panel jelajah situs"
         initial={false}
         animate={{ height: SNAP_HEIGHT[sheetSnap] }}
         transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-        className="glass-panel pointer-events-auto fixed bottom-0 left-0 right-0 z-20 flex flex-col overflow-hidden rounded-t-3xl border-b-0 md:hidden"
+        className="glass-panel pointer-events-auto fixed bottom-0 left-0 right-0 z-30 flex flex-col overflow-hidden rounded-t-3xl border-b-0 md:hidden"
       >
         {/* Drag Handle */}
         <motion.div
@@ -150,16 +150,17 @@ export function ExplorerPanel({
           dragElastic={0.18}
           onDragEnd={handleDragEnd}
           onClick={cycleSnap}
+          aria-label="Geser atau ketuk untuk mengubah tinggi panel"
           className="flex shrink-0 cursor-grab flex-col items-center pb-1 pt-2.5 active:cursor-grabbing"
         >
-          <span className="h-1.5 w-12 rounded-full bg-stone-400/60 dark:bg-white/25" />
+          <span className="h-1.5 w-12 rounded-full bg-stone-400/65 dark:bg-white/30" />
         </motion.div>
 
         {renderTabs('mobile')}
 
-        {sheetSnap !== 'peek' && (
-          <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
-        )}
+        <div className="min-h-0 flex-1 overflow-hidden pb-[env(safe-area-inset-bottom)]">
+          {children}
+        </div>
       </motion.section>
     </>
   );
