@@ -528,7 +528,6 @@ function initMap(data) {
     zoomControl: true,
     attributionControl: true,
   });
-  map.setView([refPoint.lat, refPoint.lng], 14);
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
