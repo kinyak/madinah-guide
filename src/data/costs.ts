@@ -27,6 +27,11 @@ export const COST_GUIDE: CostGuide = {
       "label": "Museum bawah tanah As-Safiyyah",
       "cost": "25–30 SAR",
       "note": "Bergantung kanal pembelian tiket; ~35–45 menit jalur audiovisual"
+    },
+    {
+      "label": "Puncak Jabal Uhud (4×4 Summit Overlook — Opsional)",
+      "cost": "~50 SAR (dewasa) / ~25 SAR (anak <10 thn)",
+      "note": "Kendaraan 4×4 pulang-pergi ±15 mnt naik ke Matal Uhud; penyandang disabilitas + 1 pendamping diskon 50% (~25 SAR), balita gratis; hiking mandiri gratis"
     }
   ],
   "transportEstimates": [

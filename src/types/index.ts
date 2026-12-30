@@ -60,6 +60,21 @@ export interface CitationItem {
   note: string;
 }
 
+export interface SummitGuide {
+  title: string;
+  arabic: string;
+  subtitle: string;
+  options: {
+    badge: string;
+    title: string;
+    cost: string;
+    duration: string;
+    details: string[];
+  }[];
+  experience: string[];
+  adabManhaj: string[];
+}
+
 export interface Site {
   id: string;
   index: string;
@@ -87,6 +102,7 @@ export interface Site {
   adabNotes: string[];
   address?: string;
   website?: string;
+  summitGuide?: SummitGuide;
 }
 
 export interface CuratedRoute {

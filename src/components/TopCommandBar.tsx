@@ -1,4 +1,5 @@
 import { Banknote, Moon, Search, Sun, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { ZONES } from '../data/sites';
 import type { ThemeMode, ZoneId } from '../types';
 
@@ -21,8 +22,34 @@ export function TopCommandBar({
   onToggleTheme,
   onOpenCostModal,
 }: TopCommandBarProps) {
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+
+    const updateHeight = () => {
+      const rect = el.getBoundingClientRect();
+      // Total occupied vertical space from top of viewport to bottom of header
+      const totalBottom = Math.ceil(rect.bottom);
+      document.documentElement.style.setProperty('--header-h', `${totalBottom}px`);
+    };
+
+    updateHeight();
+    const ro = new ResizeObserver(updateHeight);
+    ro.observe(el);
+    window.addEventListener('resize', updateHeight);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateHeight);
+    };
+  }, []);
+
   return (
-    <header className="pointer-events-none fixed left-3 right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-40 flex flex-col gap-1.5 sm:gap-2">
+    <header
+      ref={headerRef}
+      className="pointer-events-none fixed left-3 right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-40 flex flex-col gap-1.5 sm:gap-2"
+    >
       <div className="pointer-events-auto glass-panel flex flex-wrap items-center gap-1.5 rounded-2xl px-2.5 py-1.5 sm:gap-2 sm:px-3 sm:py-2 lg:flex-nowrap">
         {/* Compact Brand Mark */}
         <div className="flex shrink-0 items-center gap-2 pr-1 sm:gap-2.5">

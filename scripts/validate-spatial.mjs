@@ -97,9 +97,10 @@ check(
 );
 
 check(
-  '5. SAR cost guide intact (69–74 SAR, 5 entry fees, 8 transport estimates, 4 saving tips)',
+  '5. SAR cost guide intact (69–74 SAR, 6 entry fees incl. Puncak Uhud, 8 transport estimates, 4 saving tips)',
   costs.intro.includes('69–74 SAR') &&
-    costs.entryFees.length === 5 &&
+    costs.entryFees.length === 6 &&
+    costs.entryFees.some((e) => e.label.includes('Puncak Jabal Uhud')) &&
     costs.transportEstimates.length === 8 &&
     costs.savingTips.length === 4
 );
@@ -114,6 +115,10 @@ const forbidden = [
   /personalTip/,
   /leaflet/i,
   /openstreetmap/i,
+  /al-waqidi/i,
+  /al-maghazi/i,
+  /hormati pengunjung lain yang sedang berdoa/i,
+  /tanah yang sama dengan yang dipijak/i,
 ];
 
 const filesToScan = [path.join(root, 'index.html'), ...walkFiles(path.join(root, 'src'))];
@@ -127,13 +132,19 @@ for (const file of filesToScan) {
   }
 }
 check(
-  '6. Strict removals: zero Catatan Pribadi, Kartu Supir, Leaflet, or OSM references',
+  '6. Strict removals & Manhaj Salaf hygiene: zero forbidden UI, Al-Waqidi, or bid\'ah/tabarruk phrases',
   hits.length === 0,
   hits.join('; ')
 );
 
+const uhud = sites.find((s) => s.id === 'uhud-rumat-shuhada');
+check(
+  '7. Jabal Uhud Summit Experience spec present on #20',
+  Boolean(uhud?.summitGuide && uhud.summitGuide.options.length === 2)
+);
+
 const gitignore = fs.readFileSync(path.join(root, '.gitignore'), 'utf8');
-check('7. .gitignore protects .env from git commits', /^\.env$/m.test(gitignore));
+check('8. .gitignore protects .env from git commits', /^\.env$/m.test(gitignore));
 
 console.log('================================================================');
 console.log(`${failed === 0 ? 'PASS' : 'FAIL'} ${passed}/${passed + failed} checks passed`);

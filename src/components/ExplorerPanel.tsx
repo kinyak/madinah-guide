@@ -1,4 +1,4 @@
-import { motion, type PanInfo } from 'framer-motion';
+import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import { Bookmark, ChevronLeft, ChevronRight, Compass, Map as MapIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { BottomSheetSnap, SidebarTab } from '../types';
@@ -12,13 +12,14 @@ interface ExplorerPanelProps {
   onToggleSidebar: () => void;
   sheetSnap: BottomSheetSnap;
   onChangeSnap: (snap: BottomSheetSnap) => void;
+  hasDetailOpen?: boolean;
   children: ReactNode;
 }
 
 const SNAP_HEIGHT: Record<BottomSheetSnap, string> = {
   peek: '24dvh',
   half: '52dvh',
-  full: '86dvh',
+  full: 'calc(100dvh - var(--header-h, 136px) - 12px)',
 };
 
 const TABS: { id: SidebarTab; label: string; icon: typeof Compass }[] = [
@@ -36,6 +37,7 @@ export function ExplorerPanel({
   onToggleSidebar,
   sheetSnap,
   onChangeSnap,
+  hasDetailOpen = false,
   children,
 }: ExplorerPanelProps) {
   const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
@@ -135,13 +137,13 @@ export function ExplorerPanel({
         </motion.div>
       </aside>
 
-      {/* Mobile Swipeable Bottom Sheet (Peek 24dvh / Half 52dvh / Full 86dvh) */}
+      {/* Mobile Swipeable Bottom Sheet (Peek 24dvh / Half 52dvh / Full capped below header) */}
       <motion.section
         aria-label="Panel jelajah situs"
         initial={false}
         animate={{ height: SNAP_HEIGHT[sheetSnap] }}
         transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-        className="glass-panel pointer-events-auto fixed bottom-0 left-0 right-0 z-30 flex flex-col overflow-hidden rounded-t-3xl border-b-0 md:hidden"
+        className="glass-panel pointer-events-auto fixed bottom-0 left-0 right-0 z-30 flex max-h-[calc(100dvh-var(--header-h,136px)-12px)] flex-col overflow-hidden rounded-t-3xl border-b-0 md:hidden"
       >
         {/* Drag Handle */}
         <motion.div
@@ -162,6 +164,25 @@ export function ExplorerPanel({
           {children}
         </div>
       </motion.section>
+
+      {/* Persistent 1-Tap Return to Live Map pill when sheet is half or full on mobile */}
+      <AnimatePresence>
+        {(sheetSnap === 'half' || sheetSnap === 'full') && !hasDetailOpen && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+            onClick={() => onChangeSnap('peek')}
+            aria-label="Kembali ke peta interaktif"
+            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-[46] flex min-h-[44px] -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-400/40 bg-obsidian-950/92 px-5 py-2.5 text-xs font-bold text-white shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl active:scale-95 dark:border-champagne-400/50 dark:bg-champagne-400 dark:text-obsidian-950 md:hidden"
+          >
+            <MapIcon className="h-4 w-4" />
+            <span>Lihat Peta</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </>
   );
 }

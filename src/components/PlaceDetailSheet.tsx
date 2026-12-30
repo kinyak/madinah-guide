@@ -1,11 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowLeft,
   BookOpen,
   Check,
   Clock,
   ExternalLink,
   Globe,
   MapPin,
+  Mountain,
   Plus,
   ScrollText,
   ShieldCheck,
@@ -76,57 +78,82 @@ export function PlaceDetailSheet({
   return (
     <AnimatePresence>
       {site && zone && (
-        <motion.aside
-          key={site.id}
-          initial={{ opacity: 0, y: 24, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.97 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-          aria-label={`Detail ${site.nameId}`}
-          className={`glass-panel pointer-events-auto fixed bottom-3 left-3 right-3 z-[35] flex max-h-[82dvh] flex-col overflow-hidden rounded-3xl md:bottom-4 md:top-[128px] md:max-h-none md:w-[400px] xl:top-[76px] ${
-            sidebarOpen ? 'md:left-[414px] md:right-auto' : 'md:left-16 md:right-auto'
-          }`}
-        >
-          {/* Hero Photo Header */}
-          <div className="relative h-44 shrink-0 overflow-hidden bg-obsidian-950">
-            <img src={photoUrl} alt={site.nameId} className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/35 to-black/25" />
+        <>
+          {/* Dismissible Mobile Backdrop Scrim (z-[44], tapping outside returns to live map) */}
+          <motion.div
+            key="detail-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={onClose}
+            aria-hidden="true"
+            className="fixed inset-0 z-[44] bg-black/45 backdrop-blur-[2px] md:hidden"
+          />
 
-            <div className="absolute left-3.5 top-3.5 flex items-center gap-1.5">
-              <span
-                className="rounded-lg px-2 py-0.5 font-mono text-xs font-bold text-white shadow"
-                style={{ backgroundColor: zone.color }}
+          <motion.aside
+            key={site.id}
+            initial={{ opacity: 0, y: 28, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.98 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+            aria-label={`Detail ${site.nameId}`}
+            className={`glass-panel pointer-events-auto fixed bottom-0 left-0 right-0 z-[45] flex max-h-[88dvh] flex-col overflow-hidden rounded-t-3xl border-b-0 md:bottom-4 md:top-[128px] md:z-30 md:max-h-none md:w-[400px] md:rounded-3xl md:border-b xl:top-[76px] ${
+              sidebarOpen ? 'md:left-[414px] md:right-auto' : 'md:left-16 md:right-auto'
+            }`}
+          >
+            {/* Sticky Top Action Bar (Always reachable above header on mobile, 1-tap return to map) */}
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-stone-900/10 bg-parchment-50/95 px-3 py-2 backdrop-blur-xl dark:border-white/10 dark:bg-obsidian-900/95">
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-500/12 px-3.5 text-xs font-bold text-emerald-800 transition-colors hover:bg-emerald-500/20 active:scale-95 dark:border-champagne-400/35 dark:bg-champagne-400/15 dark:text-champagne-300 md:min-h-[36px]"
               >
-                {zone.code} · {site.index}
-              </span>
-              <span
-                className={`rounded-lg px-2 py-0.5 font-mono text-xs font-semibold backdrop-blur-md ${
-                  site.costType === 'free'
-                    ? 'bg-emerald-500/85 text-obsidian-950'
-                    : 'bg-champagne-400/90 text-obsidian-950'
-                }`}
+                <ArrowLeft className="h-4 w-4" />
+                <span>Kembali ke Peta</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Tutup detail situs"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stone-900/12 bg-white/70 text-stone-800 transition-colors hover:bg-stone-900/10 active:scale-95 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 md:h-9 md:w-9"
               >
-                {site.costLabel}
-              </span>
+                <X className="h-5 w-5" />
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Tutup detail situs"
-              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-xl bg-black/55 text-white backdrop-blur-md transition-colors hover:bg-black/75"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            {/* Hero Photo Header */}
+            <div className="relative h-40 shrink-0 overflow-hidden bg-obsidian-950 sm:h-44">
+              <img src={photoUrl} alt={site.nameId} className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/92 via-obsidian-950/35 to-black/20" />
 
-            <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
-              <p className="font-arabic text-xl font-bold leading-snug text-champagne-300" lang="ar" dir="rtl">
-                {site.arabic}
-              </p>
-              <h2 className="text-lg font-bold leading-tight">{site.nameId}</h2>
-              <p className="text-xs italic text-stone-300">{site.transliteration}</p>
+              <div className="absolute left-3.5 top-3 flex items-center gap-1.5">
+                <span
+                  className="rounded-lg px-2 py-0.5 font-mono text-xs font-bold text-white shadow"
+                  style={{ backgroundColor: zone.color }}
+                >
+                  {zone.code} · {site.index}
+                </span>
+                <span
+                  className={`rounded-lg px-2 py-0.5 font-mono text-xs font-semibold backdrop-blur-md ${
+                    site.costType === 'free'
+                      ? 'bg-emerald-500/85 text-obsidian-950'
+                      : 'bg-champagne-400/90 text-obsidian-950'
+                  }`}
+                >
+                  {site.costLabel}
+                </span>
+              </div>
+
+              <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
+                <p className="font-arabic text-xl font-bold leading-snug text-champagne-300" lang="ar" dir="rtl">
+                  {site.arabic}
+                </p>
+                <h2 className="text-lg font-bold leading-tight">{site.nameId}</h2>
+                <p className="text-xs italic text-stone-300">{site.transliteration}</p>
+              </div>
             </div>
-          </div>
 
           {/* Primary Action Bar */}
           <div className="grid shrink-0 grid-cols-2 gap-2 border-b border-stone-900/10 p-3 dark:border-white/10">
@@ -280,8 +307,74 @@ export function PlaceDetailSheet({
                 ))}
               </ul>
             </section>
+
+            {/* Optional Summit Experience Companion Spec (e.g., Puncak Jabal Uhud / Matal Uhud) */}
+            {site.summitGuide && (
+              <section className="space-y-3 rounded-2xl border border-amber-600/35 bg-gradient-to-b from-amber-500/12 to-emerald-500/8 p-3.5 dark:border-champagne-400/35 dark:from-champagne-400/12 dark:to-emerald-500/10">
+                <div>
+                  <p className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-champagne-300">
+                    <Mountain className="h-4 w-4 shrink-0" />
+                    Panduan Puncak Gunung
+                  </p>
+                  <h3 className="mt-1 text-base font-bold leading-snug">{site.summitGuide.title}</h3>
+                  <p className="font-arabic text-sm text-emerald-700 dark:text-champagne-300" lang="ar" dir="rtl">
+                    {site.summitGuide.arabic}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-stone-700 dark:text-stone-200">
+                    {site.summitGuide.subtitle}
+                  </p>
+                </div>
+
+                <div className="space-y-2.5">
+                  {site.summitGuide.options.map((opt) => (
+                    <div
+                      key={opt.title}
+                      className="rounded-xl border border-stone-900/10 bg-white/75 p-3 text-xs dark:border-white/10 dark:bg-obsidian-950/65"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="rounded-md bg-emerald-600/15 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                          {opt.badge}
+                        </span>
+                        <span className="font-mono text-xs font-bold text-amber-800 dark:text-champagne-300">
+                          {opt.cost} · {opt.duration}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-sm font-bold">{opt.title}</p>
+                      <ul className="mt-1.5 list-disc space-y-1 pl-4 leading-relaxed text-stone-700 dark:text-stone-300">
+                        {opt.details.map((d, i) => (
+                          <li key={i}>{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-xl border border-stone-900/10 bg-white/65 p-3 text-xs dark:border-white/10 dark:bg-obsidian-950/55">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                    Panorama 360° &amp; Fasilitas Puncak
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4 leading-relaxed text-stone-700 dark:text-stone-200">
+                    {site.summitGuide.experience.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-emerald-600/30 bg-emerald-500/10 p-3 text-xs dark:border-emerald-400/25">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                    Adab &amp; Koridor Manhaj Salaf di Puncak Uhud
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4 leading-relaxed text-stone-700 dark:text-stone-200">
+                    {site.summitGuide.adabManhaj.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            )}
           </div>
-        </motion.aside>
+          </motion.aside>
+        </>
       )}
     </AnimatePresence>
   );

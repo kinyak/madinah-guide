@@ -433,6 +433,7 @@ export default function App() {
         onToggleSidebar={() => setSidebarOpen((v) => !v)}
         sheetSnap={sheetSnap}
         onChangeSnap={setSheetSnap}
+        hasDetailOpen={Boolean(selectedSite)}
       >
         {activeTab === 'explore' && (
           <SiteListTab

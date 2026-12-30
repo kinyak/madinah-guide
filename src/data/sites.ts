@@ -129,6 +129,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Situs ini taman berpagar, bukan masjid; tidak ada shalat khusus yang disyariatkan di dalamnya.",
       "Bersiaplah mengamati dari luar pagar bila gerbang dalam sedang ditutup oleh petugas penataan kawasan.",
       "Jaga ketenangan karena lokasi berada di antara permukiman dan jalan kota yang aktif.",
@@ -156,7 +157,7 @@ export const SITES: Site[] = [
     "hours": "Pelataran luar terbuka 24 jam; ruang dalam umumnya terkunci di luar pengelolaan shalat.",
     "bestTime": "Pagi (07.00–09.00) atau menjelang Ashar saat cahaya lembut untuk pelataran batu basalt.",
     "summary": "Musalla terbuka tempat Nabi ﷺ memimpin shalat Id, shalat Istisqa, dan shalat ghaib untuk An-Najasyi, kini berdiri sebagai masjid berkubah putih dari masa Utsmaniyah.",
-    "history": "Masjid Al-Ghamamah berdiri di atas tanah lapang yang dahulu menjadi musalla, tempat terbuka di luar Masjid Nabawi untuk shalat berjamaah besar. Di sinilah Rasulullah ﷺ memimpin shalat Idul Fitri dan Idul Adha, memimpin shalat Istisqa ketika Madinah dilanda kemarau, dan menunaikan shalat ghaib untuk An-Najasyi, raja Habasyah yang wafat di negerinya. Nama Al-Ghamamah berarti awan, diambil dari riwayat yang menyebut awan menaungi Rasulullah ﷺ saat beliau shalat di tempat ini. Lokasi ini juga tercatat sebagai tempat awal pembangunan mushalla oleh Umar bin Abdul Aziz ketika ia menjadi gubernur Madinah.\n\nBangunan yang terlihat hari ini bukan lagi struktur abad pertama. Bentuknya berasal dari pembangunan besar pada masa Sultan Abdulmecid I dari Dinasti Utsmaniyah pada abad ke-19, dengan dinding batu basalt gelap, kubah putih, dan serambi yang menjadi ciri masjid-masjid Utsmaniyah di Hijaz. Al-Samhudi dalam Wafa' al-Wafa mencatat pergeseran nama dan fungsi kawasan ini dari musalla menjadi masjid. Karena letaknya hanya beberapa ratus meter dari Nabawi, tempat ini sering dilewati tanpa disadari peziarah, padahal jejaknya menyimpan tiga peristiwa shalat yang berbeda.",
+    "history": "Masjid Al-Ghamamah berdiri di atas tanah lapang yang dahulu menjadi al-Mushalla, tempat terbuka di luar Masjid Nabawi untuk shalat berjamaah besar. Berdasarkan hadis shahih dalam Sahih al-Bukhari dan Sahih Muslim, di lapangan inilah Rasulullah ﷺ memimpin shalat Idul Fitri dan Idul Adha, shalat Istisqa ketika Madinah dilanda kemarau, serta shalat ghaib untuk An-Najasyi, raja Habasyah. Adapun kisah penamaan Al-Ghamamah ('awan') yang menyebut awan menaungi Rasulullah ﷺ saat shalat di sini tidak memiliki sanad yang shahih.\n\nBangunan yang terlihat hari ini berasal dari pembangunan pada masa Sultan Abdulmecid I dari Dinasti Utsmaniyah pada abad ke-19, dengan dinding batu basalt gelap dan kubah putih. Kunjungan ke lokasi ini bersifat mubah untuk pelajaran sejarah (Sirah), bukan untuk mencari keutamaan ibadah khusus ataupun tabarruk.",
     "hadithEvidence": [
       {
         "source": "Sahih al-Bukhari",
@@ -174,10 +175,10 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Pelataran luar adalah ruang publik; duduklah dengan tenang dan tidak menghalangi jalur pejalan.",
       "Ruang dalam sering terkunci agar jemaah shalat berjamaah tetap terpusat di Masjid Nabawi.",
-      "Tidak ada shalat sunnah khusus yang disyariatkan secara eksklusif di masjid ini; shalat tahiyatul masjid berlaku umum bila pintu terbuka.",
-      "Pakaian sopan dan penutup kepala memudahkan bila tiba-tiba dipersilakan masuk oleh petugas."
+      "Bila kebetulan masuk pada waktu shalat, cukup kerjakan shalat tahiyatul masjid secara umum tanpa keyakinan keutamaan khusus."
     ]
   },
   {
@@ -219,6 +220,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Masjid ini masjid jamaah aktif, bukan situs kunjungan; hormati jemaah yang shalat.",
       "Datanglah mendekati waktu shalat fardhu agar pintu ruang shalat terbuka.",
       "Perempuan yang sedang haid tetap dapat melihat dari area luar tanpa masuk ruang shalat.",
@@ -268,6 +270,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Ruang dalam biasanya tertutup; nikmati dari pagar luar tanpa memaksa masuk.",
       "Sambungkan kunjungan dengan Masjid Al-Anbariyah yang berjarak beberapa ratus meter.",
       "Jalan kaki dari Nabawi melewati jalur kota; gunakan trotoar dan hindari jam sibuk.",
@@ -304,6 +307,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Gerbang sedang terkunci karena renovasi; cukup amati fasad dari luar dan jangan memanjat pagar.",
       "Bangunan ini bukan tempat ibadah, sehingga tidak ada adab shalat khusus.",
       "Fotografi fasad diperbolehkan, tetapi hindari area kerja proyek dan alat berat.",
@@ -340,6 +344,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Datang mendekati waktu shalat bila ingin melihat interior dan kubah dari dalam.",
       "Fasad batu paling fotogenik di cahaya pagi; hindari memotret jemaah dari jarak dekat.",
       "Masjid aktif, jadi jangan berbicara keras atau berkeliling saat jamaah sedang shalat.",
@@ -393,10 +398,10 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
-      "Masjid sering terkunci di luar waktu shalat; bagian luar tetap dapat dilihat dari Jl. Abu Dzar.",
-      "Bila pintu terbuka, shalat dua rakaat tahiyatul masjid sudah mencukupi.",
-      "Jangan mengetuk atau memaksa membuka pintu saat masjid terkunci.",
-      "Kawasan ini jalan kota yang ramai; seberang jalan dengan hati-hati dan lewat jalur pejalan."
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Tidak disyariatkan melakukan sujud syukur khusus atau shalat khusus dengan keyakinan keutamaan bangunan ini; bila pintu terbuka untuk shalat, cukup tahiyatul masjid secara umum.",
+      "Masjid sering terkunci di luar waktu shalat fardhu; bagian luar tetap dapat diamati dari Jl. Abu Dzar.",
+      "Jangan mengetuk atau memaksa membuka pintu saat masjid terkunci."
     ]
   },
   {
@@ -417,14 +422,22 @@ export const SITES: Site[] = [
     "costSar": 0,
     "accessStatus": "prayer_hours",
     "accessBadge": "Buka Bakda Subuh & Ashar",
-    "hours": "Gerbang dibuka bakda Subuh (~06.00–09.30) dan bakda Ashar hingga menjelang Maghrib, serta sesaat saat prosesi jenazah.",
+    "hours": "Gerbang dibuka khusus untuk laki-laki pada dua jendela utama: bakda Subuh (~06.00–09.30) dan bakda Ashar hingga menjelang Maghrib (serta sesaat saat prosesi jenazah).",
     "bestTime": "Bakda Subuh saat gerbang baru dibuka dan udara masih sejuk.",
     "summary": "Pemakaman utama Madinah di tenggara Nabawi, tempat sekitar sepuluh ribu sahabat dimakamkan dengan penanda batu vulkanik tanpa hiasan.",
-    "history": "Jannatul Baqi', atau Baqi' al-Gharqad, adalah pemakaman yang menyatu dengan sisi tenggara Masjid Nabawi. Tanah ini berupa lapangan berkerikil yang ditumbuhi pohon gharqad, dan Rasulullah ﷺ menjadikannya tempat pemakaman utama kaum muslimin di Madinah. Di dalamnya dimakamkan sekitar sepuluh ribu sahabat, termasuk Utsman ibn Affan RA, Hasan ibn Ali RA, Abbas ibn Abd al-Muttalib RA, para Ummahat al-Mu'minin termasuk Aisyah RA, Fatimah al-Zahra RA menurut riwayat masyhur, putra Nabi ﷺ Ibrahim, serta Imam Malik ibn Anas. Setiap makam ditandai batu vulkanik tanpa ukiran, sesuai sunnah yang menolak kemewahan kubur.\n\nRasulullah ﷺ biasa keluar pada malam hari menuju Baqi' untuk mendoakan ampunan bagi penghuninya, dan beliau mengajarkan lafaz salam bagi ahli kubur yang hingga kini dibaca peziarah. Kisah ini tercatat dalam Sahih Muslim. Sejak masa Nabi ﷺ hingga era Saudi, kawasan ini mengalami perluasan beberapa kali, dan Al-Samhudi dalam Wafa' al-Wafa memetakan letak makam keluarga Nabi ﷺ serta para sahabat besar di dalamnya. Gerbang dibuka pada dua jendela waktu, dan jalan di dalamnya dibuat sederhana agar peziarah berjalan tanpa alas kaki di tanah yang sama dengan yang dipijak generasi pertama Islam.",
+    "history": "Jannatul Baqi', atau Baqi' al-Gharqad, adalah pemakaman utama kaum muslimin di Madinah yang menyatu dengan sisi tenggara Masjid Nabawi. Di dalamnya dimakamkan sekitar sepuluh ribu sahabat, termasuk Utsman ibn Affan RA, Hasan ibn Ali RA, Abbas ibn Abd al-Muttalib RA, para Ummahat al-Mu'minin termasuk Aisyah RA, Fatimah al-Zahra RA, putra Nabi ﷺ Ibrahim, serta Imam Malik ibn Anas. Setiap makam ditandai sederhana dengan batu tanpa bangunan maupun kubah, sesuai Sunnah yang melarang peninggian dan pembangunan di atas kubur.\n\nZiarah kubur ke Baqi' termasuk ziyarah syar'iyyah bagi kaum laki-laki dengan tujuan mengingat akhirat serta mengucapkan salam dan mendoakan ampunan bagi penghuni kubur sebagaimana diajarkan Rasulullah ﷺ dalam Sahih Muslim. Adapun bagi wanita, berdasarkan hadis shahih ('Allah melaknat wanita yang sering berziarah kubur') dan pendapat kuat para ulama Salaf, wanita tidak disyariatkan berziarah kubur — termasuk sengaja mendatangi pagar makam untuk ziarah; mereka cukup mendoakan kaum muslimin dari mana saja tanpa niat ziarah kubur.",
     "hadithEvidence": [
       {
         "source": "Sahih Muslim",
-        "note": "Rasulullah ﷺ keluar menuju Baqi' al-Gharqad untuk mendoakan penghuninya serta mengajarkan lafaz salam ahli kubur."
+        "note": "Rasulullah ﷺ keluar menuju Baqi' al-Gharqad untuk mendoakan ampunan bagi penghuninya dan mengajarkan lafaz salam ahli kubur: 'Assalamu 'alaikum dara qawmin mu'minin...'"
+      },
+      {
+        "source": "Sunan al-Tirmidhi, Sunan Ibn Majah & Musnad Ahmad",
+        "note": "Hadis shahih/hasan: 'Allah melaknat wanita yang sering berziarah kubur' — menjadi landasan ulama Salaf bahwa ziarah kubur disyariatkan bagi laki-laki dan tidak bagi wanita."
+      },
+      {
+        "source": "Sunan Abi Dawud",
+        "note": "Hadis Basyir bin al-Khashashiyyah RA tentang adab Sunnah melepas alas kaki saat berjalan di antara makam-makam kaum muslimin."
       }
     ],
     "sirahSources": [
@@ -438,10 +451,10 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
-      "Laki-laki diperbolehkan masuk melalui jalur dalam; perempuan berziarah dan berdoa dari luar pagar perimeter, misalnya dekat Pintu 29.",
-      "Dilarang keras memotret atau merekam video di dalam area pemakaman.",
-      "Jangan mengusap tanah, batu nisan, atau memasang penanda apa pun.",
-      "Tidak diperlukan izin Nusuk untuk masuk; cukup ikuti jam buka dan arahan petugas."
+      "Ziyarah syar'iyyah khusus laki-laki untuk mengingat akhirat serta memberi salam dan mendoakan ampunan bagi ahli kubur.",
+      "Hukum bagi wanita: wanita tidak disyariatkan berziarah kubur (termasuk sengaja mendatangi pagar untuk ziarah); cukup mendoakan kaum muslimin dari mana saja tanpa niat ziarah kubur.",
+      "Melepas alas kaki ketika berjalan di antara makam adalah adab Sunnah (hadis Basyir bin al-Khashashiyyah dalam Sunan Abi Dawud), bukan untuk mencari berkah (tabarruk) dari tanah.",
+      "Dilarang keras mengusap pagar atau batu nisan, mengambil tanah/batu, menghadap kubur saat berdoa kepada Allah (hadap kiblat saat berdoa), meminta kepada penghuni kubur (syirik akbar), serta memotret/merekam video."
     ]
   },
   {
@@ -483,6 +496,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Jalur ini ruang publik; jaga kebersihan dan jangan duduk melintang menghalangi pejalan.",
       "Bila membawa lansia atau anak kecil, gunakan golf cart di titik naik resmi.",
       "Pakaian tetap sopan meski jalurnya terbuka; banyak keluarga berjalan bersama.",
@@ -540,10 +554,10 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
-      "Berwudhulah sejak dari hotel agar sesuai lafaz hadis tentang bersuci di rumah sebelum berangkat.",
-      "Masjid sangat ramai pada malam Jumat dan akhir pekan; datanglah lebih awal bila ingin shalat tenang.",
-      "Area perempuan berada di sisi tersendiri; ikuti petunjuk petugas dan tidak berdesakan di pintu.",
-      "Fotografi diperbolehkan di pelataran, tetapi hindari memotret jemaah yang sedang shalat."
+      "Ziyarah syar'iyyah: berwudhulah sejak dari penginapan/hotel sebelum berangkat, lalu shalat dua rakaat di Masjid Quba untuk meraih keutamaan pahala seperti umrah (Sunan Ibn Majah & Sunan al-Nasa'i, shahih).",
+      "Disunnahkan pula mengunjunginya pada hari Sabtu (berjalan kaki atau berkendara) mengikuti kebiasaan Rasulullah ﷺ dalam Sahih al-Bukhari dan Sahih Muslim.",
+      "Buka 24 jam dengan area shalat terpisah untuk laki-laki dan perempuan; paling tenang bakda Subuh atau bakda Isya.",
+      "Dilarang melakukan tabarruk dengan mengusap dinding, pilar, atau mimbar masjid."
     ]
   },
   {
@@ -589,6 +603,8 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Anti-tabarruk: tidak ada keyakinan berkah khusus pada air sumur, tanah, atau pohon kurma di situs ini — air yang memiliki keutamaan syar'i hanyalah air Zamzam. Kunjungan murni wisata sejarah dan edukasi.",
       "Lubang sumur sudah ditutup dan menyatu dengan pelataran; jangan mencoba menggali atau mencari sisa sumur.",
       "Cukup berdiri di titik penanda dan renungkan riwayatnya tanpa ritual khusus.",
       "Jangan menghalangi jalur masuk jemaah ke Masjid Quba saat berfoto.",
@@ -633,6 +649,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Kawasan ini permukiman tenang; jangan bersuara keras atau memutar musik.",
       "Jangan masuk ke halaman rumah warga sekitar saat mencari sudut foto.",
       "Bila masjid terkunci, cukup shalat di area luar tanpa memaksakan masuk.",
@@ -682,6 +699,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Lokasi berada di lingkungan warga; jaga ketenangan dan hormati privasi rumah penduduk.",
       "Jangan memetik hasil kebun kurma di sekitar situs tanpa izin pemilik.",
       "Bila bangunan tertutup, cukup amati dari jalan tanpa memanjat pagar.",
@@ -727,6 +745,8 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Anti-tabarruk: tidak ada keyakinan berkah khusus pada air sumur, tanah, atau pohon kurma di situs ini — air yang memiliki keutamaan syar'i hanyalah air Zamzam. Kunjungan murni wisata sejarah dan edukasi.",
       "Situs ini area luar ruang; tidak ada ritual khusus selain berdoa dan merenung dengan tenang.",
       "Jangan mengambil air atau menimba tanpa izin pengelola.",
       "Datanglah saat terang atau ketika lampu jalur menyala; permukaan batu bisa licin setelah hujan.",
@@ -772,6 +792,8 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Anti-tabarruk: tidak ada keyakinan berkah khusus pada air sumur, tanah, atau pohon kurma di situs ini — air yang memiliki keutamaan syar'i hanyalah air Zamzam. Kunjungan murni wisata sejarah dan edukasi.",
       "Tiket ~19 SAR per orang; simpan bukti pembelian dan ikuti jalur yang ditandai.",
       "Kebun masih produktif; jangan memetik buah atau mematahkan pelepah kurma.",
       "Patuhi aturan fotografi pengelola dan jangan masuk area kebun di luar jalur.",
@@ -817,6 +839,8 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Anti-tabarruk: tidak ada keyakinan berkah khusus pada air sumur, tanah, atau pohon kurma di situs ini — air yang memiliki keutamaan syar'i hanyalah air Zamzam. Kunjungan murni wisata sejarah dan edukasi.",
       "Masuk gratis, tetapi ini kebun kerja; minta izin sebelum masuk lebih dalam dari jalan kebun.",
       "Jangan memetik buah tanpa izin penjaga, meski hanya untuk mencoba.",
       "Tidak ada kewajiban membeli kurma; cukup berterima kasih bila ditawari.",
@@ -861,6 +885,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Masjid aktif; bila datang di luar waktu shalat, jangan mengganggu petugas yang bersiap.",
       "Pada shalat Jumat, jangan memotret jemaah dan jangan masuk setelah khotbah dimulai.",
       "Cukup tahiyatul masjid bila berkunjung singkat; tidak ada amalan khusus lain yang disyariatkan.",
@@ -888,7 +913,7 @@ export const SITES: Site[] = [
     "hours": "Terbuka mengikuti jam masjid dan jalur pejalan; area luar selalu dapat dilihat.",
     "bestTime": "Bakda Subuh (06.00–07.30) sebagai titik awal tur Uhud.",
     "summary": "Perkemahan pasukan Madinah pada malam sebelum Uhud, tempat Nabi ﷺ memakai baju besi dan memeriksa para pemuda yang ingin ikut perang.",
-    "history": "Masjid Al-Dir', juga dikenal sebagai Al-Syaikhain, menandai titik perkemahan pasukan muslim pada malam sebelum Perang Uhud di Syawal 3 H / 625 M. Letaknya sekitar 2,5 kilometer di utara Masjid Nabawi, di awal jalan yang kini bernama Sayyid al-Syuhada. Di tempat ini Rasulullah ﷺ shalat Maghrib hingga Fajr bersama pasukan, memakai dan melepas baju besi, serta memeriksa kesiapan pasukan sebelum bergerak ke utara. Nama Al-Dir' berarti baju besi, merujuk pada peristiwa tersebut.\n\nPemeriksaan itu menjadi salah satu adegan paling mencolok dalam Sirah: Abdullah ibn Umar RA mengisahkan bahwa ia diajukan kepada Nabi ﷺ pada usia empat belas tahun dan belum diizinkan ikut, sementara beberapa pemuda lain seperti Samurah ibn Jundab dan Rafi' ibn Khadij RA diperbolehkan karena dianggap mampu. Riwayat ini tercatat dalam Sahih al-Bukhari dan Sahih Muslim. Sirah Ibn Hisham, Al-Maghazi karya Al-Waqidi, dan Wafa' al-Wafa mencatat asal penamaan masjid serta posisi Al-Syaikhain pada jalur menuju Uhud. Memulai tur Uhud dari sini membuat alur perjalanan mengikuti urutan kejadian, bukan sekadar mendatangi medan tempur.",
+    "history": "Masjid Al-Dir', juga dikenal sebagai Al-Syaikhain, menandai titik perkemahan pasukan muslim pada malam sebelum Perang Uhud di Syawal 3 H / 625 M. Letaknya sekitar 2,5 kilometer di utara Masjid Nabawi, di awal jalan yang kini bernama Sayyid al-Syuhada. Di tempat ini Rasulullah ﷺ shalat Maghrib hingga Fajr bersama pasukan, memakai dan melepas baju besi, serta memeriksa kesiapan pasukan sebelum bergerak ke utara. Nama Al-Dir' berarti baju besi, merujuk pada peristiwa tersebut.\n\nPemeriksaan itu menjadi salah satu adegan paling mencolok dalam Sirah: Abdullah ibn Umar RA mengisahkan bahwa ia diajukan kepada Nabi ﷺ pada usia empat belas tahun dan belum diizinkan ikut, sementara beberapa pemuda lain seperti Samurah ibn Jundab dan Rafi' ibn Khadij RA diperbolehkan karena dianggap mampu. Riwayat ini tercatat dalam Sahih al-Bukhari dan Sahih Muslim. Sirah Ibn Hisham dan catatan sejarah Madinah dalam Wafa' al-Wafa mencatat asal penamaan masjid serta posisi Al-Syaikhain pada jalur menuju Uhud. Memulai tur Uhud dari sini membuat alur perjalanan mengikuti urutan kejadian, bukan sekadar mendatangi medan tempur.",
     "hadithEvidence": [
       {
         "source": "Sahih al-Bukhari",
@@ -905,15 +930,12 @@ export const SITES: Site[] = [
         "note": "Perkemahan pasukan di Al-Syaikhain dan persiapan menuju Uhud."
       },
       {
-        "source": "Al-Maghazi (Al-Waqidi)",
-        "note": "Kronologi malam sebelum pertempuran dan pemeriksaan pasukan."
-      },
-      {
         "source": "Wafa' al-Wafa (Al-Samhudi)",
         "note": "Asal penamaan Masjid Al-Dir' dan letaknya di jalur Uhud."
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Mulailah tur Uhud dari sini agar alur kronologis, bukan langsung ke medan utama.",
       "Kawasan jalan ramai kendaraan; gunakan trotoar saat berjalan ke arah utara.",
       "Bila ingin shalat, cukup tahiyatul masjid; tidak ada amalan khusus untuk situs ini.",
@@ -954,6 +976,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Masjid aktif; bila jemaah sedang shalat, tunggu di luar dan jangan berkeliling.",
       "Gunakan kesempatan ini untuk wudu dan mengisi air sebelum jalur Uhud yang kering.",
       "Jangan meninggalkan sampah di serambi atau halaman masjid.",
@@ -981,33 +1004,69 @@ export const SITES: Site[] = [
     "hours": "Medan terbuka 24 jam; makam syuhada berada di balik pagar dan hanya dapat dilihat dari luar.",
     "bestTime": "Bakda Subuh (06.00–07.30) sebelum panas dan bus wisata tiba.",
     "summary": "Gunung yang dicintai Nabi ﷺ dan medan Perang Uhud, tempat sekitar tujuh puluh syuhada termasuk Hamzah RA dimakamkan.",
-    "history": "Jabal Uhud adalah gunung di utara Madinah yang menjadi latar Pertempuran Uhud pada Syawal 3 H / 625 M. Rasulullah ﷺ menyebutnya sebagai gunung yang mencintai kita dan kita mencintainya, riwayat yang tercatat dalam Sahih al-Bukhari dan Sahih Muslim. Di sisi selatannya berdiri bukit kecil, Jabal al-Rumat, tempat lima puluh pemanah di bawah pimpinan Abdullah ibn Jubair RA ditugaskan menjaga celah belakang pasukan. Kepatuhan mereka pada perintah, dan kemudian turunnya sebagian dari posisi ketika melihat tanda kemenangan, menjadi titik balik pertempuran ketika pasukan berkuda Khalid ibn al-Walid memutar arah menyerang dari belakang.\n\nDi kaki gunung ini terletak Maqbarah Syuhada Uhud, tempat sekitar tujuh puluh syuhada dimakamkan, termasuk Hamzah ibn Abd al-Muttalib RA, paman Nabi ﷺ yang dijuluki Sayyid al-Syuhada, serta Mus'ab ibn Umayr RA, pembawa bendera. Sirah Ibn Hisham dan Al-Maghazi karya Al-Waqidi mencatat kronologi lengkap pertempuran ini, termasuk posisi awal pasukan, pergerakan pemanah, dan penguburan para syuhada. Berdiri di Jabal Rumat hari ini memberi pemahaman yang sulit didapat dari buku: jarak celah bukit ke garis pasukan sangat pendek, dan itulah sebabnya perintah untuk tetap di posisi begitu menentukan.",
+    "history": "Jabal Uhud membentang sekitar 4,5 kilometer di utara Masjid Nabawi dan menjadi latar Pertempuran Uhud pada Syawal 3 H / 625 M. Di hadapannya berdiri Jabal al-Rumat (Bukit Pemanah), tempat Rasulullah ﷺ menempatkan lima puluh pemanah di bawah pimpinan Abdullah ibn Jubair RA untuk menjaga celah belakang pasukan muslimin. Ketika sebagian pemanah turun dari bukit, pasukan berkuda musyrikin memutar dari sisi belakang sehingga membalikkan jalannya pertempuran. Sekitar tujuh puluh sahabat gugur syahid dan dimakamkan di Maqbarah Syuhada Uhud, termasuk Hamzah ibn Abd al-Muttalib RA dan Mush'ab ibn Umair RA.\n\nRasulullah ﷺ bersabda dalam Sahih al-Bukhari dan Sahih Muslim bahwa Uhud adalah gunung yang mencintai kita dan kita mencintainya. Ziarah ke Makam Syuhada Uhud termasuk ziyarah kubur syar'iyyah khusus bagi laki-laki untuk mengingat akhirat serta mengucapkan salam dan mendoakan para syuhada. Adapun menyusuri Jabal al-Rumat atau naik ke Puncak Jabal Uhud hukumnya mubah sebagai pelajaran sejarah (Sirah) dan tadabbur alam, bukan ritual ibadah khusus.",
     "hadithEvidence": [
       {
-        "source": "Sahih al-Bukhari",
-        "note": "Sabda Nabi ﷺ bahwa Uhud adalah gunung yang mencintai kita dan kita mencintainya, serta riwayat syahidnya Hamzah RA."
+        "source": "Sahih al-Bukhari & Sahih Muslim",
+        "note": "Sabda Nabi ﷺ: 'Uhud adalah gunung yang mencintai kita dan kita mencintainya', serta riwayat penempatan pemanah di Jabal al-Rumat dan syahidnya Hamzah serta Mush'ab bin Umair RA."
       },
       {
-        "source": "Sahih Muslim",
-        "note": "Riwayat tentang penempatan pemanah di bukit dan peristiwa syahidnya para sahabat di Uhud."
+        "source": "Sunan al-Tirmidhi, Sunan Ibn Majah & Musnad Ahmad",
+        "note": "Hadis larangan ziarah kubur bagi wanita — ziarah kubur Syuhada Uhud disyariatkan khusus bagi laki-laki."
       }
     ],
     "sirahSources": [
       {
         "source": "Sirah Ibn Hisham",
         "note": "Kronologi lengkap jalannya Pertempuran Uhud."
-      },
-      {
-        "source": "Al-Maghazi (Al-Waqidi)",
-        "note": "Posisi pasukan, peran pemanah, dan penguburan para syuhada."
       }
     ],
     "adabNotes": [
-      "Berdoalah dari luar pagar makam syuhada tanpa berdesakan atau masuk area terlarang.",
-      "Jangan mengambil tanah, batu, atau apa pun dari kawasan makam dan gunung.",
-      "Gunakan sepatu datar dan tidak licin untuk naik ke Jabal Rumat; jalurnya berbatu.",
-      "Datanglah bakda Subuh agar tidak bertemu puluhan bus wisata dan panas terik."
-    ]
+      "Ziarah ke Makam Syuhada Uhud adalah ziyarah kubur syar'iyyah khusus laki-laki untuk mengingat akhirat dan mengucapkan salam/doa bagi para syuhada.",
+      "Hukum bagi wanita: wanita tidak disyariatkan berziarah kubur (termasuk sengaja mendatangi pagar makam Syuhada Uhud untuk ziarah); mereka cukup mendoakan kaum muslimin dari mana saja tanpa niat ziarah kubur.",
+      "Dilarang keras mengusap pagar, mengambil tanah atau batu Uhud untuk tabarruk, menghadap kubur ketika berdoa kepada Allah (hadap kiblat saat berdoa), atau berdoa meminta kepada para syuhada (syirik akbar).",
+      "Datang segera bakda Subuh (06.00–07.30) sebelum panas dan rombongan bus tiba; gunakan sepatu antiselip bila menaiki Jabal al-Rumat."
+    ],
+    "summitGuide": {
+      "title": "Puncak Jabal Uhud (Matal Uhud / Summit Overlook)",
+      "arabic": "مطل جبل أحد — قمة جبل أحد",
+      "subtitle": "Panduan praktis naik ke puncak Gunung Uhud untuk menikmati panorama 360° Kota Madinah, hamparan medan Uhud dari ketinggian, dan cahaya Masjid Nabawi di kejauhan.",
+      "options": [
+        {
+          "badge": "Opsi 1 · Paling Nyaman & Direkomendasikan",
+          "title": "Kendaraan 4×4 Resmi / Shuttle Puncak",
+          "cost": "~50 SAR (dewasa) · ~25 SAR (anak <10 thn)",
+          "duration": "±15 menit naik",
+          "details": [
+            "Titik berangkat: Kaki Gunung Uhud (±10 menit jalan kaki dari area Makam Syuhada Uhud, atau turun langsung via Uber/Careem di titik akses Mount Uhud Experience / Matal Uhud).",
+            "Tiket: ~50 SAR/dewasa (aplikasi resmi Jabal Uhud / loket), anak <10 tahun ~25 SAR, penyandang disabilitas + 1 pendamping diskon 50% (~25 SAR), balita gratis. Shuttle 4×4 lokal berbagi di kaki gunung juga kadang tersedia mulai ~35–50 SAR (kartu/tunai; harga dapat berubah).",
+            "Kendaraan: Armada 4×4 (seperti GMC Yukon 6-seater) melintasi jalan gunung beraspal yang berkelok dan beroperasi pulang-pergi berkala sehingga pengunjung bisa turun kapan saja.",
+            "Catatan akses: Kursi roda/stroller lipat bisa masuk bagasi 4×4, namun jalan menanjak tidak disarankan bagi ibu hamil atau pengidap gangguan jantung/punggung berat. Dilarang membawa makanan luar ke kendaraan berbagi; bawa air minum dan pakai sepatu tertutup."
+          ]
+        },
+        {
+          "badge": "Opsi 2 · Mandiri (Gratis)",
+          "title": "Mendaki Jalan Kaki (Hiking Mandiri)",
+          "cost": "Gratis (0 SAR)",
+          "duration": "±1–1,5 jam ke puncak atas",
+          "details": [
+            "Melalui jalur setapak berbatu alami (±20–40 menit ke titik pandang rendah; ±1–1,5 jam ke area puncak atas).",
+            "Tidak ada jalur resmi bertanda serta tidak ada naungan ataupun sumber air di sepanjang lereng.",
+            "Hanya disarankan pada musim dingin (Nov–Feb), bakda Subuh atau menjelang Maghrib, wajib sepatu antiselip dan bekal air cukup."
+          ]
+        }
+      ],
+      "experience": [
+        "Panorama 360° Kota Madinah: menyaksikan lanskap medan Perang Uhud dari ketinggian serta cahaya Masjid Nabawi yang tampak jelas di kejauhan — paling memukau saat menjelang Maghrib (golden hour) hingga malam hari.",
+        "Fasilitas di puncak: dek pandang (panoramic overlook), kafe puncak (kopi, minuman hangat, dan camilan), serta mushalla / area shalat.",
+        "Waktu terbaik & persiapan: tiba 30–45 menit sebelum Maghrib untuk menikmati senja, mendengar gema adzan dari lembah Madinah, lalu suasana lampu kota malam. Bawa jaket tipis terutama di musim dingin karena angin puncak jauh lebih dingin."
+      ],
+      "adabManhaj": [
+        "Naik ke puncak Jabal Uhud hukumnya mubah sebagai wisata alam dan tadabbur sejarah/ciptaan Allah, BUKAN ibadah ritual.",
+        "Dilarang mencari berkah (tabarruk) dari batu, tanah, atau gua di puncak gunung, serta dilarang mengkhususkan doa atau shalat tertentu dengan keyakinan keutamaan puncak.",
+        "Tetap jaga adab berpakaian syar'i, ketenangan, dan kebersihan lingkungan gunung."
+      ]
+    }
   },
   {
     "id": "masjid-al-fash",
@@ -1030,7 +1089,7 @@ export const SITES: Site[] = [
     "hours": "Area terbuka setelah restorasi; kanopi dan plasa refleksi dapat dinikmati pada siang hari.",
     "bestTime": "Pagi sebelum pukul 09.30, saat lereng Uhud masih teduh.",
     "summary": "Tempat Nabi ﷺ yang terluka berlindung setelah Uhud dan shalat Dzuhur dalam keadaan duduk bersama para sahabat.",
-    "history": "Masjid Al-Fas'h berada di kaki Gunung Uhud, sekitar 850 meter di utara Jabal al-Rumat, dekat celah Shi'b al-Jirar di bawah Gua Uhud. Tempat ini menandai akhir pertempuran dari sisi pasukan muslim: setelah keadaan berbalik dan banyak sahabat gugur, Rasulullah ﷺ yang terluka bersama para sahabat yang tersisa berlindung di celah bukit ini. Di sini beliau shalat Dzuhur, dan menurut riwayat juga Ashar, dalam keadaan duduk karena luka dan keletihan, diikuti para sahabat di belakangnya.\n\nSirah Ibn Hisham, Al-Maghazi, dan Wafa' al-Wafa mencatat peristiwa berlindungnya beliau di celah bukit Uhud serta pembangunan awal masjid oleh Umar bin Abdul Aziz. Bangunan aslinya sangat kecil, sekitar enam kali empat meter dengan dinding basalt dan kanopi kayu, dan itulah yang dipertahankan pada restorasi mutakhir oleh Saudi Heritage Commission bersama plasa refleksi beratap. Karena bus wisata hampir tidak pernah menyusuri jalan kecil sampai ke tebing, tempat ini sering sepi dan menjadi titik paling kontemplatif dalam seluruh rute Uhud. Tidak ada keutamaan ibadah khusus yang disebut dalam hadis sahih, sehingga nilainya murni sejarah dan ketenangan.",
+    "history": "Masjid Al-Fas'h berada di kaki Gunung Uhud, sekitar 850 meter di utara Jabal al-Rumat, dekat celah Shi'b al-Jirar di bawah Gua Uhud. Tempat ini menandai akhir pertempuran dari sisi pasukan muslim: setelah keadaan berbalik dan banyak sahabat gugur, Rasulullah ﷺ yang terluka bersama para sahabat yang tersisa berlindung di celah bukit ini. Di sini beliau shalat Dzuhur, dan menurut riwayat juga Ashar, dalam keadaan duduk karena luka dan keletihan, diikuti para sahabat di belakangnya.\n\nSirah Ibn Hisham dan catatan sejarah Madinah dalam Wafa' al-Wafa mencatat peristiwa berlindungnya beliau di celah bukit Uhud serta pembangunan awal masjid oleh Umar bin Abdul Aziz. Bangunan aslinya sangat kecil, sekitar enam kali empat meter dengan dinding basalt dan kanopi kayu, dan itulah yang dipertahankan pada restorasi mutakhir oleh Saudi Heritage Commission bersama plasa refleksi beratap. Karena bus wisata hampir tidak pernah menyusuri jalan kecil sampai ke tebing, tempat ini sering sepi dan menjadi titik paling kontemplatif dalam seluruh rute Uhud. Tidak ada keutamaan ibadah khusus yang disebut dalam hadis sahih, sehingga nilainya murni sejarah dan ketenangan.",
     "hadithEvidence": [],
     "sirahSources": [
       {
@@ -1038,15 +1097,12 @@ export const SITES: Site[] = [
         "note": "Riwayat Nabi ﷺ berlindung di celah bukit Uhud setelah pertempuran berbalik."
       },
       {
-        "source": "Al-Maghazi (Al-Waqidi)",
-        "note": "Shalat Dzuhur dalam keadaan duduk bersama para sahabat setelah Uhud."
-      },
-      {
         "source": "Wafa' al-Wafa (Al-Samhudi)",
         "note": "Pembangunan awal masjid oleh Umar bin Abdul Aziz di lokasi tersebut."
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Jangan memanjat dinding masjid atau bebatuan tebing di sekitarnya.",
       "Bawa air minum dan topi bila datang menjelang siang; tidak ada peneduh panjang di jalur.",
       "Bila masjid terbuka, shalat dua rakaat cukup; hindari ritual yang tidak ada dasarnya.",
@@ -1096,6 +1152,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Masjid aktif 24 jam; gunakan area shalat sesuai pembagian laki-laki dan perempuan.",
       "Tidak ada amalan khusus selain shalat tahiyatul masjid dan shalat fardhu.",
       "Bila datang berombongan, hindari berfoto di tengah jalur masuk jemaah.",
@@ -1145,6 +1202,8 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Anti-tabarruk: tidak ada keyakinan berkah khusus pada air sumur, tanah, atau pohon kurma di situs ini — air yang memiliki keutamaan syar'i hanyalah air Zamzam. Kunjungan murni wisata sejarah dan edukasi.",
       "Gerbang kebun tidak selalu terbuka; cukup amati dari luar dan jangan memaksa masuk.",
       "Jangan mengambil air, buah, atau hasil kebun karena statusnya wakaf yang dikelola.",
       "Bila gerbang terbuka, ikuti petunjuk pengelola dan tetap di jalur yang disediakan.",
@@ -1181,6 +1240,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Konfirmasi jadwal sesi terlebih dahulu; jangan berangkat tanpa memastikan kompleks menerima pengunjung hari itu.",
       "Berpakaian sopan dan tertutup; ini lembaga resmi, bukan objek wisata biasa.",
       "Patuhi aturan fotografi di dalam galeri lantai produksi.",
@@ -1208,7 +1268,7 @@ export const SITES: Site[] = [
     "hours": "Umumnya ~10.00–18.00; jam dapat berubah pada musim panas atau Ramadhan.",
     "bestTime": "Sore (16.00–17.30) saat dinding basalt memantulkan cahaya hangat dan udara mulai teduh.",
     "summary": "Reruntuhan istana Urwah ibn al-Zubayr di tepi Wadi Al-Aqiq, lembah yang diberkahi tempat Nabi ﷺ diperintahkan shalat.",
-    "history": "Istana Urwah ibn al-Zubayr berdiri di tepi Wadi Al-Aqiq, sekitar 3,5 kilometer barat daya Masjid Nabawi. Urwah adalah putra al-Zubayr ibn al-Awwam RA, keponakan Aisyah RA, dan salah satu dari tujuh ahli fikih Madinah pada abad pertama Hijriah. Ia dikenal sebagai perawi besar, guru bagi generasi berikutnya, dan tokoh yang mengabadikan banyak detail kehidupan rumah tangga Nabi ﷺ melalui jalur Aisyah RA. Rumah dan istananya di lembah ini menjadi pusat kegiatan ilmiah pada masanya.\n\nWadi Al-Aqiq sendiri memiliki kedudukan khusus. Dalam Sahih al-Bukhari disebutkan bahwa utusan dari Tuhan datang kepada Rasulullah ﷺ di lembah ini dan menyuruh beliau shalat di lembah yang diberkahi. Karena itu kawasan Al-Aqiq menjadi tempat banyak sahabat membangun kediaman dan kebun. Ekskavasi yang dilakukan bersama Saudi Heritage Commission menemukan struktur batu basalt, ruang-ruang berpelataran, sumur, dan saluran pertanian yang menunjukkan kehidupan mapan abad pertama Islam. Situs ini kini dilengkapi jalur pejalan, penerangan, dan ruang informasi, dan menjadi tujuan yang tenang bagi mereka yang ingin melihat Madinah di luar masjid-masjid besarnya.",
+    "history": "Istana Urwah bin Al-Zubair berdiri sekitar 3,5 kilometer barat daya Masjid Nabawi di tepi Wadi Al-Aqiq. Urwah bin Al-Zubair (abad 1 H) adalah ulama tabi'in terkemuka, keponakan Aisyah RA, dan salah satu dari tujuh fuqaha Madinah yang banyak meriwayatkan hadis dan Sirah. Ekskavasi oleh Saudi Heritage Commission menemukan struktur batu basalt, ruang-ruang berpelataran, sumur, dan saluran pertanian abad pertama Islam.\n\nDalam Sahih al-Bukhari disebutkan bahwa utusan dari Rabb-nya mendatangi Rasulullah ﷺ di Wadi Al-Aqiq dan bersabda, 'Shalatlah di lembah yang diberkahi ini.' Para ulama menjelaskan bahwa perintah tersebut terkait konteks perjalanan/miqat Nabi ﷺ dan tidak mensyariatkan safar atau kunjungan khusus ke Wadi Al-Aqiq demi shalat sebagai ritual ibadah. Kunjungan ke istana dan lembah ini murni mubah sebagai wisata sejarah dan arkeologi.",
     "hadithEvidence": [
       {
         "source": "Sahih al-Bukhari",
@@ -1226,10 +1286,10 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
-      "Jangan memanjat dinding batu atau masuk ke area galian yang tidak dibuka untuk pengunjung.",
-      "Bawa air dan alas kaki tertutup; permukaan situs berbatu dan berdebu.",
-      "Fotografi diperbolehkan di area terbuka, hindari area yang ditandai larangan.",
-      "Periksa jam buka setempat karena jam dapat berubah pada musim panas dan Ramadhan."
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Hadis shalat di Wadi Al-Aqiq dalam Sahih al-Bukhari terkait konteks perjalanan/miqat Nabi ﷺ dan tidak mensyariatkan safar khusus ke lembah ini untuk beribadah.",
+      "Jangan memanjat dinding batu atau masuk ke area galian yang ditutup; gunakan alas kaki tertutup.",
+      "Periksa jam buka setempat karena jadwal dapat berubah pada musim panas dan Ramadhan."
     ]
   },
   {
@@ -1275,10 +1335,10 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
-      "Gunakan sandal atau sepatu antiselip untuk menaiki tangga batu lereng bukit.",
-      "Datanglah saat terang hari; jalur turun tanpa penerangan bisa berbahaya.",
-      "Jangan membuat api, mencoret dinding gua, atau meninggalkan sampah.",
-      "Jaga kebersihan area gua dan hormati pengunjung lain yang sedang berdoa."
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Tidak disyariatkan berdoa khusus, shalat, atau tabarruk di gua maupun bebatuan ini — mengkhususkan gua atau batu untuk berdoa termasuk bid'ah.",
+      "Gunakan sepatu antiselip untuk menaiki tangga batu lereng bukit dan datanglah pada siang hari yang terang.",
+      "Jangan membuat api, mencoret dinding batu, atau meninggalkan sampah."
     ]
   },
   {
@@ -1311,6 +1371,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Tiket dewasa 25 SAR; simpan tiket dan ikuti alur pameran yang ditandai.",
       "Jangan menyentuh maket, manuskrip, atau artefak yang dipamerkan.",
       "Museum tutup pada hari Jumat; konfirmasi ulang saat Ramadhan dan hari libur.",
@@ -1347,6 +1408,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Taman gratis; tiket hanya diperlukan untuk museum bawah tanah.",
       "Di dalam museum, ikuti alur dan jangan memotret pada area yang ditandai larangan.",
       "Bawa jaket tipis karena ruang bawah tanah ber-AC dingin.",
@@ -1529,6 +1591,7 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
       "Masuk gratis untuk pengunjung perorangan; periksa apakah perlu registrasi singkat di pintu masuk atau portal wmn.gov.sa saat musim ramai.",
       "Tutup pada hari Jumat; rencanakan kunjungan antara Sabtu hingga Kamis.",
       "Matikan lampu kilat (flash) kamera jika fotografi diperbolehkan, dan jangan menyentuh etalase kaca manuskrip."
@@ -1575,9 +1638,10 @@ export const SITES: Site[] = [
       }
     ],
     "adabNotes": [
-      "Gunakan alas kaki yang nyaman dan antiselip untuk menaiki tangga batu menuju pelataran masjid di lereng bukit.",
-      "Tidak ada ibadah ritual khusus yang diwajibkan secara eksklusif di gugusan Sab'ah Masajid; niatkan ziarah sejarah untuk merenungi keteguhan Perang Khandaq.",
-      "Sangat mudah dipadukan dalam satu kunjungan singkat dengan Gua Bani Haram (~600 m di selatan) dan Masjid Al-Qiblatain di Zona 4."
+      "Wisata sejarah (mubah): tidak ada keutamaan ibadah khusus, tidak ada doa khusus, dan tidak disyariatkan shadd ar-rihal maupun tabarruk (mengalap berkah) di situs ini.",
+      "Klarifikasi penting: tidak disyariatkan mengkhususkan ziarah ke Masjid Al-Fath pada hari Rabu antara Dzuhur dan Ashar untuk berdoa — peristiwa doa Nabi ﷺ saat Perang Khandaq terjadi secara situasional dan para Sahabat tidak pernah menjadikannya ibadah rutin.",
+      "Gunakan alas kaki antiselip untuk menaiki tangga batu menuju pelataran masjid di lereng Jabal Sala'.",
+      "Sangat mudah dipadukan sebagai rute wisata sejarah bersama Gua Bani Haram (~600 m di selatan) dan Masjid Al-Qiblatain di Zona 4."
     ],
     "address": "Al Fath, 7191 - حي - 3380, Madinah 42312"
   }
