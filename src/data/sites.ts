@@ -248,15 +248,15 @@ export const SITES: Site[] = [
     "hours": "Ruang dalam umumnya tertutup bagi pengunjung; area luar dan pagar dapat dilihat kapan saja.",
     "bestTime": "Pagi atau sore saat cahaya menerpa tiga kubah putihnya.",
     "summary": "Titik pemeriksaan pasukan Badr dan tempat Nabi ﷺ mendoakan keberkahan takaran Madinah, kini berdiri dengan tiga kubah putih hasil restorasi.",
-    "history": "Masjid Al-Suqya menandai dua peristiwa besar. Pertama, di tempat ini Rasulullah ﷺ memeriksa pasukan yang akan berangkat ke Badr pada tahun 2 H, mengatur barisan, lalu mengutus kembali beberapa orang yang dinilai belum siap. Kedua, di kawasan ini beliau berdoa memohon keberkahan bagi Madinah beserta takarannya, sha' dan mudd, permohonan yang kemudian menjadi bagian dari doa keberkahan kota. Sumur Al-Suqya sendiri, yang menjadi nama tempat ini, tercatat sebagai salah satu sumur tua pada jalur masuk kota dari arah barat daya.\n\nPada masa Umar bin al-Khattab RA, kawasan ini kembali disebut dalam kisah shalat Istisqa ketika beliau bertawassul dengan doa Al-Abbas RA saat kemarau panjang. Ibn Shabbah dan Al-Samhudi mencatat posisi Masjid Al-Suqya di tepi kawasan yang kini dikenal sebagai Al-Anbariyah, dekat jalur kereta Hijaz. Bangunan yang ada sekarang adalah hasil restorasi dengan tiga kubah putih khas gaya Hijaz modern, berdiri rapi di antara bangunan kota. Ruang dalamnya umumnya tidak dibuka untuk umum, sehingga nilai kunjungan terletak pada penanda lokasi dan konteks sejarahnya.",
+    "history": "Masjid Al-Suqya menandai dua peristiwa besar. Pertama, di tempat ini Rasulullah ﷺ memeriksa pasukan yang akan berangkat ke Badr pada tahun 2 H, mengatur barisan, lalu mengutus kembali beberapa orang yang dinilai belum siap. Kedua, di kawasan ini beliau berdoa memohon keberkahan bagi Madinah beserta takarannya, sha' dan mudd, permohonan yang kemudian menjadi bagian dari doa keberkahan kota. Sumur Al-Suqya sendiri, yang menjadi nama tempat ini, tercatat sebagai salah satu sumur tua pada jalur masuk kota dari arah barat daya.\n\nPada masa Umar bin al-Khattab RA, kawasan ini kembali disebut dalam kisah shalat Istisqa saat kemarau panjang, ketika Umar RA melakukan tawassul syar'i dengan meminta Al-Abbas RA yang masih hidup untuk berdiri berdoa kepada Allah — bukan bertawassul dengan dzat, kedudukan, ataupun kubur orang yang telah wafat (riwayat shahih dalam Sahih al-Bukhari). Ibn Shabbah dan Al-Samhudi mencatat posisi Masjid Al-Suqya di tepi kawasan yang kini dikenal sebagai Al-Anbariyah, dekat jalur kereta Hijaz. Bangunan yang ada sekarang adalah hasil restorasi dengan tiga kubah putih khas gaya Hijaz modern, berdiri rapi di antara bangunan kota. Ruang dalamnya umumnya tidak dibuka untuk umum, sehingga nilai kunjungan terletak pada penanda lokasi dan konteks sejarahnya.",
     "hadithEvidence": [
       {
-        "source": "Sahih al-Bukhari",
+        "source": "Sahih al-Bukhari & Sahih Muslim",
         "note": "Doa Rasulullah ﷺ agar Allah memberkahi Madinah beserta takaran mudd dan sha'-nya."
       },
       {
-        "source": "Sahih Muslim",
-        "note": "Riwayat Umar RA bertawassul dengan doa Al-Abbas RA ketika Madinah dilanda kemarau."
+        "source": "Sahih al-Bukhari",
+        "note": "Riwayat Anas bin Malik RA tentang Umar RA saat kemarau yang melakukan tawassul syar'i dengan meminta Al-Abbas RA (yang masih hidup) untuk berdoa memohon hujan kepada Allah."
       }
     ],
     "sirahSources": [
