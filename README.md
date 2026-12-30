@@ -7,7 +7,7 @@ Full-viewport (`100vw × 100dvh`) interactive map application for exploring 34 c
 - **Google Maps Platform** (`v=weekly`, `libraries=marker,places,routes,geometry`)
   - Vector Map (`mapId` + native `ColorScheme.DARK` / `ColorScheme.LIGHT` + 45° 3D tilt)
   - `AdvancedMarkerElement` photo pins with zone rings, numbered route badges, permanent pill labels & smart collision handling
-  - Real-time street-snapped routing (`DirectionsService`) with `WALKING` / `DRIVING` switcher, waypoint optimization, and animated directional path
+  - Real-time street-snapped routing (**Routes API v2** `computeRoutes`) with `WALKING` / `DRIVING` switcher, waypoint optimization, and animated directional path
   - **Places API (New)** high-res photo resolution with `localStorage` caching + architectural SVG fallback
 
 ## Local Development

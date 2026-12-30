@@ -1,4 +1,7 @@
 import type { ComputedRoute, LatLngLiteral, RouteLegInfo, Site, TravelMode } from '../types';
+import { getGoogleMapsConfig } from './googleMapsLoader';
+
+const ROUTES_API_ENDPOINT = 'https://routes.googleapis.com/directions/v2:computeRoutes';
 
 export function haversineMeters(a: LatLngLiteral, b: LatLngLiteral): number {
   const R = 6371000;
@@ -26,6 +29,56 @@ export function formatDuration(seconds: number): string {
   const hours = Math.floor(totalMin / 60);
   const mins = totalMin % 60;
   return mins > 0 ? `${hours} j ${mins} mnt` : `${hours} jam`;
+}
+
+/**
+ * Decodes Google Encoded Polyline Algorithm format into LatLngLiteral[].
+ * Uses native google.maps.geometry if available, otherwise pure-JS decoder.
+ */
+function decodeEncodedPolyline(encoded: string): LatLngLiteral[] {
+  if (!encoded) return [];
+
+  if (typeof window !== 'undefined' && window.google?.maps?.geometry?.encoding?.decodePath) {
+    return window.google.maps.geometry.encoding
+      .decodePath(encoded)
+      .map((pt) => ({ lat: pt.lat(), lng: pt.lng() }));
+  }
+
+  const points: LatLngLiteral[] = [];
+  let index = 0;
+  let lat = 0;
+  let lng = 0;
+
+  while (index < encoded.length) {
+    let shift = 0;
+    let result = 0;
+    let byte: number;
+    do {
+      byte = encoded.charCodeAt(index++) - 63;
+      result |= (byte & 0x1f) << shift;
+      shift += 5;
+    } while (byte >= 0x20);
+    lat += result & 1 ? ~(result >> 1) : result >> 1;
+
+    shift = 0;
+    result = 0;
+    do {
+      byte = encoded.charCodeAt(index++) - 63;
+      result |= (byte & 0x1f) << shift;
+      shift += 5;
+    } while (byte >= 0x20);
+    lng += result & 1 ? ~(result >> 1) : result >> 1;
+
+    points.push({ lat: lat / 1e5, lng: lng / 1e5 });
+  }
+
+  return points;
+}
+
+function parseDurationSeconds(duration?: string): number {
+  if (!duration) return 0;
+  const match = duration.match(/^(\d+(?:\.\d+)?)s$/);
+  return match ? Math.round(Number(match[1])) : 0;
 }
 
 /**
@@ -84,7 +137,7 @@ function buildFallbackGeodesicRoute(
   originCoords?: LatLngLiteral | null,
   notice?: string
 ): ComputedRoute {
-  const speedMps = travelMode === 'WALKING' ? 1.25 : 8.8; // ~4.5 km/h walk, ~31.7 km/h city drive
+  const speedMps = travelMode === 'WALKING' ? 1.25 : 8.8;
   const roadDetourFactor = 1.22;
 
   const points: { id: string; name: string; lat: number; lng: number }[] = [];
@@ -134,7 +187,52 @@ function buildFallbackGeodesicRoute(
     isFallbackGeodesic: true,
     fallbackNotice:
       notice ??
-      'Estimasi jalur langsung digunakan sementara karena Google Directions API tidak merespons. Gunakan tombol Google Maps untuk navigasi belokan demi belokan.',
+      'Estimasi jalur langsung digunakan sementara karena Google Routes API tidak merespons. Gunakan tombol Google Maps untuk navigasi belokan demi belokan.',
+  };
+}
+
+interface RoutesApiWaypoint {
+  location: {
+    latLng: {
+      latitude: number;
+      longitude: number;
+    };
+  };
+}
+
+interface RoutesApiLeg {
+  distanceMeters?: number;
+  duration?: string;
+  polyline?: {
+    encodedPolyline?: string;
+  };
+}
+
+interface RoutesApiResponse {
+  routes?: {
+    distanceMeters?: number;
+    duration?: string;
+    polyline?: {
+      encodedPolyline?: string;
+    };
+    legs?: RoutesApiLeg[];
+    optimizedIntermediateWaypointIndex?: number[];
+  }[];
+  error?: {
+    code?: number;
+    message?: string;
+    status?: string;
+  };
+}
+
+function toWaypoint(coord: LatLngLiteral): RoutesApiWaypoint {
+  return {
+    location: {
+      latLng: {
+        latitude: coord.lat,
+        longitude: coord.lng,
+      },
+    },
   };
 }
 
@@ -145,6 +243,11 @@ export interface ComputeRouteParams {
   optimizeWaypoints?: boolean;
 }
 
+/**
+ * Computes real street-snapped routes via Google Maps Platform Routes API v2
+ * (replaces legacy DirectionsService). Supports WALK/DRIVE, intermediate waypoints,
+ * waypoint optimization, per-leg polylines, and graceful geodesic fallback.
+ */
 export async function computeStreetRoute({
   stops,
   travelMode,
@@ -154,7 +257,8 @@ export async function computeStreetRoute({
   const totalNodes = stops.length + (originCoords ? 1 : 0);
   if (totalNodes < 2) return null;
 
-  if (typeof window === 'undefined' || !window.google?.maps?.DirectionsService) {
+  const { apiKey } = getGoogleMapsConfig();
+  if (!apiKey) {
     const fallbackStops = optimizeWaypoints
       ? optimizeStopsNearestNeighbor(stops, originCoords)
       : stops;
@@ -162,82 +266,97 @@ export async function computeStreetRoute({
   }
 
   try {
-    const service = new window.google.maps.DirectionsService();
     const origin: LatLngLiteral = originCoords
       ? originCoords
       : { lat: stops[0].lat, lng: stops[0].lng };
 
     const destinationSite = stops[stops.length - 1];
     const destination: LatLngLiteral = { lat: destinationSite.lat, lng: destinationSite.lng };
-
     const middleSites = originCoords ? stops.slice(0, -1) : stops.slice(1, -1);
-    const waypoints: google.maps.DirectionsWaypoint[] = middleSites.map((s) => ({
-      location: { lat: s.lat, lng: s.lng },
-      stopover: true,
-    }));
 
-    const response = await new Promise<google.maps.DirectionsResult>((resolve, reject) => {
-      service.route(
-        {
-          origin,
-          destination,
-          waypoints,
-          optimizeWaypoints: optimizeWaypoints && waypoints.length > 1,
-          travelMode:
-            travelMode === 'WALKING'
-              ? window.google!.maps.TravelMode.WALKING
-              : window.google!.maps.TravelMode.DRIVING,
-        },
-        (result, status) => {
-          if (status === 'OK' && result) resolve(result);
-          else reject(new Error(String(status)));
-        }
-      );
-    });
+    const requestBody: Record<string, unknown> = {
+      origin: toWaypoint(origin),
+      destination: toWaypoint(destination),
+      travelMode: travelMode === 'WALKING' ? 'WALK' : 'DRIVE',
+      polylineQuality: 'HIGH_QUALITY',
+      languageCode: 'id',
+      units: 'METRIC',
+    };
 
-    const route = response.routes[0];
-    if (!route || !route.legs?.length) {
-      throw new Error('EMPTY_ROUTE');
+    if (middleSites.length > 0) {
+      requestBody.intermediates = middleSites.map((s) => toWaypoint({ lat: s.lat, lng: s.lng }));
+      if (optimizeWaypoints && middleSites.length > 1) {
+        requestBody.optimizeWaypointOrder = true;
+      }
     }
 
-    // Reconstruct ordered stop IDs if Google optimized waypoint_order
+    const fieldMask = [
+      'routes.distanceMeters',
+      'routes.duration',
+      'routes.polyline.encodedPolyline',
+      'routes.legs.distanceMeters',
+      'routes.legs.duration',
+      'routes.legs.polyline.encodedPolyline',
+      'routes.optimizedIntermediateWaypointIndex',
+    ].join(',');
+
+    const response = await fetch(ROUTES_API_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask': fieldMask,
+      },
+      body: JSON.stringify(requestBody),
+    });
+
+    const json = (await response.json()) as RoutesApiResponse;
+    if (!response.ok || !json.routes?.length) {
+      throw new Error(json.error?.status || json.error?.message || `HTTP_${response.status}`);
+    }
+
+    const route = json.routes[0];
+    const rawLegs = route.legs ?? [];
+
+    // Reconstruct ordered stop IDs if Routes API optimized intermediate waypoints
     let orderedStops = [...stops];
-    if (optimizeWaypoints && route.waypoint_order && route.waypoint_order.length === middleSites.length) {
-      const reorderedMiddle = route.waypoint_order.map((idx) => middleSites[idx]);
+    const optIndices = route.optimizedIntermediateWaypointIndex;
+    if (
+      optimizeWaypoints &&
+      Array.isArray(optIndices) &&
+      optIndices.length === middleSites.length &&
+      optIndices.every((idx) => idx >= 0 && idx < middleSites.length)
+    ) {
+      const reorderedMiddle = optIndices.map((idx) => middleSites[idx]);
       orderedStops = originCoords
         ? [...reorderedMiddle, destinationSite]
         : [stops[0], ...reorderedMiddle, destinationSite];
     }
 
-    const nodeList: { id: string; name: string }[] = originCoords
-      ? [{ id: 'user-gps', name: 'Lokasi Saya' }, ...orderedStops.map((s) => ({ id: s.id, name: s.nameId }))]
-      : orderedStops.map((s) => ({ id: s.id, name: s.nameId }));
+    const nodeList: { id: string; name: string; lat: number; lng: number }[] = originCoords
+      ? [
+          { id: 'user-gps', name: 'Lokasi Saya', lat: originCoords.lat, lng: originCoords.lng },
+          ...orderedStops.map((s) => ({ id: s.id, name: s.nameId, lat: s.lat, lng: s.lng })),
+        ]
+      : orderedStops.map((s) => ({ id: s.id, name: s.nameId, lat: s.lat, lng: s.lng }));
 
     const legs: RouteLegInfo[] = [];
-    const fullPath: LatLngLiteral[] = [];
-    let totalDistanceMeters = 0;
-    let totalDurationSeconds = 0;
+    const stitchedPath: LatLngLiteral[] = [];
+    let sumDistance = 0;
+    let sumDuration = 0;
 
-    route.legs.forEach((leg, idx) => {
-      const dist = leg.distance?.value ?? 0;
-      const dur = leg.duration?.value ?? 0;
-      const legPath: LatLngLiteral[] = [];
+    rawLegs.forEach((leg, idx) => {
+      const fromNode = nodeList[idx] ?? { id: `stop-${idx}`, name: `Titik ${idx + 1}`, lat: origin.lat, lng: origin.lng };
+      const toNode = nodeList[idx + 1] ?? { id: `stop-${idx + 1}`, name: `Titik ${idx + 2}`, lat: destination.lat, lng: destination.lng };
 
-      leg.steps?.forEach((step) => {
-        step.path?.forEach((pt) => {
-          legPath.push({ lat: pt.lat(), lng: pt.lng() });
-        });
-      });
-
-      if (legPath.length === 0 && leg.start_location && leg.end_location) {
-        legPath.push(
-          { lat: leg.start_location.lat(), lng: leg.start_location.lng() },
-          { lat: leg.end_location.lat(), lng: leg.end_location.lng() }
-        );
-      }
-
-      const fromNode = nodeList[idx] ?? { id: `stop-${idx}`, name: `Titik ${idx + 1}` };
-      const toNode = nodeList[idx + 1] ?? { id: `stop-${idx + 1}`, name: `Titik ${idx + 2}` };
+      const dist = leg.distanceMeters ?? Math.round(haversineMeters(fromNode, toNode));
+      const dur = parseDurationSeconds(leg.duration);
+      const legPath = leg.polyline?.encodedPolyline
+        ? decodeEncodedPolyline(leg.polyline.encodedPolyline)
+        : [
+            { lat: fromNode.lat, lng: fromNode.lng },
+            { lat: toNode.lat, lng: toNode.lng },
+          ];
 
       legs.push({
         fromId: fromNode.id,
@@ -251,20 +370,29 @@ export async function computeStreetRoute({
         path: legPath,
       });
 
-      if (fullPath.length > 0 && legPath.length > 0) {
-        fullPath.push(...legPath.slice(1));
+      if (stitchedPath.length > 0 && legPath.length > 0) {
+        stitchedPath.push(...legPath.slice(1));
       } else {
-        fullPath.push(...legPath);
+        stitchedPath.push(...legPath);
       }
 
-      totalDistanceMeters += dist;
-      totalDurationSeconds += dur;
+      sumDistance += dist;
+      sumDuration += dur;
     });
+
+    const fullPath =
+      stitchedPath.length >= 2
+        ? stitchedPath
+        : decodeEncodedPolyline(route.polyline?.encodedPolyline ?? '');
+
+    if (fullPath.length < 2) {
+      throw new Error('EMPTY_POLYLINE');
+    }
 
     return {
       mode: travelMode,
-      totalDistanceMeters,
-      totalDurationSeconds,
+      totalDistanceMeters: route.distanceMeters ?? sumDistance,
+      totalDurationSeconds: parseDurationSeconds(route.duration) || sumDuration,
       legs,
       fullPath,
       stopOrderIds: orderedStops.map((s) => s.id),
@@ -276,9 +404,9 @@ export async function computeStreetRoute({
       ? optimizeStopsNearestNeighbor(stops, originCoords)
       : stops;
     const notice =
-      code === 'OVER_QUERY_LIMIT'
-        ? 'Batas permintaan Directions API tercapai sementara — menampilkan jalur estimasi.'
-        : 'Google Directions API tidak aktif atau terbatas — menampilkan jalur estimasi. Buka Google Maps untuk navigasi langsung.';
+      code.includes('RESOURCE_EXHAUSTED') || code.includes('429')
+        ? 'Batas kuota Google Routes API tercapai sementara — menampilkan jalur estimasi.'
+        : 'Google Routes API tidak merespons saat ini — menampilkan jalur estimasi. Buka Google Maps untuk navigasi langsung.';
     return buildFallbackGeodesicRoute(fallbackStops, travelMode, originCoords, notice);
   }
 }
