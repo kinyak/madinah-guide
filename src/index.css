@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  line-height: 1.75;
+}
+
+/* Luxury Glassmorphic Panels */
+.glass-panel {
+  @apply bg-parchment-50/90 text-stone-900 border border-stone-900/[0.12] shadow-[0_12px_40px_rgba(15,23,20,0.14)] backdrop-blur-xl;
+}
+
+.dark .glass-panel {
+  @apply bg-obsidian-900/[0.84] text-stone-100 border-white/10 shadow-[0_16px_48px_rgba(0,0,0,0.48)] backdrop-blur-xl;
+}
+
+.glass-surface {
+  @apply bg-parchment-100/85 border border-stone-900/10;
+}
+
+.dark .glass-surface {
+  @apply bg-obsidian-850/80 border-white/10;
+}
+
+/* Subtle custom scrollbars inside floating panels */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.35) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(16, 185, 129, 0.32);
+  border-radius: 999px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Google AdvancedMarkerElement Photo Pins */
+.gmap-site-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transform: translateZ(0);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gmap-site-pin:hover,
+.gmap-site-pin.is-hovered,
+.gmap-site-pin.is-selected {
+  transform: scale(1.15) translateY(-2px);
+}
+
+.gmap-pin-avatar {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--pin-ring, #10b981);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.gmap-site-pin.is-selected .gmap-pin-avatar,
+.gmap-site-pin.is-hovered .gmap-pin-avatar {
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.75), 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.gmap-pin-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  object-fit: cover;
+  display: block;
+  background-color: #111c18;
+}
+
+.gmap-pin-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid var(--pin-ring, #10b981);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gmap-site-pin.is-selected .gmap-pin-pulse,
+.gmap-site-pin.is-route .gmap-pin-pulse {
+  animation: pinPulse 2.1s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+
+.gmap-pin-route-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d4af6a, #b8914b);
+  color: #070d0b;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #0b1210;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.gmap-pin-label {
+  margin-top: 4px;
+  max-width: 144px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(11, 18, 16, 0.88);
+  color: #f3f6f4;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(8px);
+}
+
+.gmap-site-pin.is-light .gmap-pin-label {
+  background: rgba(255, 253, 249, 0.94);
+  color: #171a18;
+  border: 1px solid rgba(23, 26, 24, 0.16);
+  box-shadow: 0 4px 12px rgba(23, 26, 24, 0.16);
+}
+
+.gmap-site-pin.is-selected .gmap-pin-label {
+  border-color: rgba(212, 175, 106, 0.85);
+}
+
+.gmap-site-pin.is-compact .gmap-pin-label {
+  display: none;
+}
+
+.gmap-site-pin.is-compact.is-selected .gmap-pin-label,
+.gmap-site-pin.is-compact.is-hovered .gmap-pin-label {
+  display: block;
+}
+
+/* Masjid Nabawi Reference Marker */
+.gmap-nabawi-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.gmap-nabawi-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 36px;
+  border-radius: 999px 999px 6px 6px;
+  background: linear-gradient(180deg, #10b981, #125841);
+  border: 2px solid #d4af6a;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+}
+
+.gmap-nabawi-label {
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.92);
+  color: #06140f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* Live GPS User Pulsing Dot */
+.gmap-user-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #38bdf8;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.7);
+}
+
+.gmap-user-dot::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.35);
+  animation: gpsPulse 2s ease-out infinite;
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes gpsPulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmap-pin-pulse,
+  .gmap-user-dot::after {
+    animation: none !important;
+  }
+}

@@ -1,208 +1,24 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>Jejak Sejarah Madinah — Panduan Umrah Mandiri</title>
-  <meta name="description" content="Panduan Umrah mandiri ke situs Sirah, Sahabat, dan warisan Utsmaniyah di Madinah: peta interaktif, rute jalan kaki, kartu supir Arab, dan estimasi biaya SAR.">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1210" />
+  <title>Jejak Sejarah Madinah — Peta Interaktif Umrah Mandiri</title>
+  <meta
+    name="description"
+    content="Peta interaktif layar penuh ke 28 situs Sirah, Sahabat, dan warisan Utsmaniyah di Madinah dengan rute jalan kaki/taksi real-time, wishlist rute kustom, dan panduan biaya SAR."
+  />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Amiri:wght@400;700&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 </head>
-<body>
-  <a class="skip-link" href="#situs">Lompat ke daftar situs</a>
-
-  <header class="masthead">
-    <div class="wrap masthead__inner">
-      <div class="masthead__emblem" aria-hidden="true">
-        <svg viewBox="0 0 100 132" width="46" height="60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
-          <path d="M14 122 L14 62 C14 34 42 12 50 8 C58 12 86 34 86 62 L86 122 Z"/>
-          <rect x="40" y="36" width="20" height="20"/>
-          <path d="M50 30 L66 46 L50 62 L34 46 Z"/>
-          <line x1="8" y1="128" x2="92" y2="128"/>
-        </svg>
-      </div>
-
-      <div class="masthead__text">
-        <p class="micro masthead__eyebrow">Panduan Umrah Mandiri · Madinah</p>
-        <h1 class="masthead__title" id="masthead-title">Jejak Sejarah Madinah</h1>
-        <p class="masthead__arabic arabic" id="masthead-arabic" lang="ar" dir="rtl">المدينة المنورة — دليل السيرة والتاريخ</p>
-        <p class="masthead__tagline" id="masthead-tagline">Situs Sirah, Sahabat &amp; Utsmaniyah yang tenang dan hemat — dirancang untuk dikunjungi perlahan, tanpa rombongan bus.</p>
-        <p class="stamp">
-          <span class="stamp__dot" aria-hidden="true"></span>
-          <span class="micro">Terakhir diverifikasi</span>
-          <span class="stamp__value" id="last-verified">—</span>
-          <span class="stamp__sep" aria-hidden="true">/</span>
-          <span class="micro">28 situs · 5 zona · 5 rute</span>
-        </p>
-      </div>
-    </div>
-  </header>
-
-  <nav class="anchornav" aria-label="Navigasi bagian">
-    <div class="wrap anchornav__inner">
-      <a class="anchornav__link" href="#peta">Peta</a>
-      <a class="anchornav__link" href="#situs">Situs <span class="anchornav__count" id="nav-site-count">(28)</span></a>
-      <a class="anchornav__link" href="#rute">Rute</a>
-      <a class="anchornav__link" href="#biaya">Biaya</a>
-    </div>
-  </nav>
-
-  <main>
-    <!-- Personal dedication, rendered from data.dedication -->
-    <section class="wrap dedication-section" id="dedikasi" hidden aria-label="Dedikasi pribadi"></section>
-
-    <!-- MAP -->
-    <section class="section" id="peta">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="micro section-head__index">01 / Peta</p>
-          <h2 class="section-head__title">Peta Interaktif Madinah</h2>
-          <p class="section-head__lede">Ketuk penanda untuk melihat nama Arab, status akses, dan biaya. Penanda mengikuti filter di bagian Situs.</p>
-        </header>
-
-        <div class="arch-divider" aria-hidden="true">
-          <span class="arch-divider__rule"></span>
-          <svg class="arch-divider__cusp" viewBox="0 0 24 18" width="24" height="18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 17 L2 11 C2 6 8 2 12 1 C16 2 22 6 22 11 L22 17"/><line x1="12" y1="1" x2="12" y2="5"/></svg>
-          <span class="arch-divider__rule"></span>
-        </div>
-
-        <div class="map-toolbar">
-          <div class="map-toolbar__actions">
-            <button type="button" class="btn btn--sm" id="btn-fit-map">Sesuaikan Peta</button>
-            <button type="button" class="btn btn--sm btn--ghost" id="btn-show-all">Tampilkan Semua</button>
-          </div>
-          <div class="route-chip" id="route-chip" hidden>
-            <span class="route-chip__dot" aria-hidden="true"></span>
-            <span class="route-chip__label" id="route-chip-label">Rute aktif</span>
-            <button type="button" class="route-chip__clear" id="btn-clear-route">Hapus Garis Rute</button>
-          </div>
-        </div>
-
-        <div class="map-frame">
-          <div id="madinah-map" role="application" aria-label="Peta situs sejarah Madinah"></div>
-        </div>
-        <p class="map-note micro" id="map-note">Penanda <span class="legend-star" aria-hidden="true"></span> menandai titik acuan Masjid Nabawi. Geser &amp; cubit peta untuk menjelajah.</p>
-
-        <div class="zone-legend" id="zone-legend" aria-label="Legenda zona"></div>
-      </div>
-    </section>
-
-    <!-- CATALOG -->
-    <section class="section section--alt" id="situs">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="micro section-head__index">02 / Katalog</p>
-          <h2 class="section-head__title">28 Situs Sejarah</h2>
-          <p class="section-head__lede">Tersusun menurut zona. Buka “Detail Sejarah &amp; Adab” untuk konteks Sirah, dalil hadis shahih, rujukan, dan adab kunjungan.</p>
-        </header>
-
-        <div class="filters">
-          <div class="filters__search">
-            <label class="micro" for="search-input">Cari</label>
-            <div class="search-field">
-              <svg class="search-field__icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="6"/><line x1="13.5" y1="13.5" x2="18" y2="18"/></svg>
-              <input type="search" id="search-input" class="search-field__input" placeholder="Cari nama situs, Arab, sahabat, atau sejarah..." autocomplete="off" spellcheck="false">
-            </div>
-          </div>
-
-          <div class="filters__group">
-            <p class="micro">Zona</p>
-            <div class="pill-row" id="zone-filters" role="group" aria-label="Filter zona"></div>
-          </div>
-
-          <div class="filters__group">
-            <p class="micro">Kategori</p>
-            <div class="pill-row" id="category-filters" role="group" aria-label="Filter kategori"></div>
-          </div>
-
-          <div class="filters__group">
-            <p class="micro">Cepat</p>
-            <div class="pill-row" id="quick-toggles" role="group" aria-label="Filter cepat">
-              <button type="button" class="pill pill--toggle" id="toggle-free" aria-pressed="false">Gratis Saja</button>
-              <button type="button" class="pill pill--toggle" id="toggle-walking" aria-pressed="false">Jalan Kaki dari Nabawi</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="catalog-bar">
-          <p class="catalog-bar__count" id="result-count" aria-live="polite">Menampilkan 28 dari 28 situs</p>
-          <div class="catalog-bar__actions">
-            <button type="button" class="btn btn--sm btn--ghost" id="btn-reset-filters" hidden>Reset Filter</button>
-            <button type="button" class="btn btn--sm btn--ghost" id="btn-toggle-all">Buka Semua</button>
-          </div>
-        </div>
-
-        <div class="catalog-grid" id="catalog-grid"></div>
-        <p class="catalog-empty" id="catalog-empty" hidden>Tidak ada situs yang cocok dengan filter ini. Coba kata kunci lain atau tekan <strong>Reset Filter</strong>.</p>
-      </div>
-    </section>
-
-    <!-- ITINERARIES -->
-    <section class="section" id="rute">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="micro section-head__index">03 / Rute</p>
-          <h2 class="section-head__title">Rute Setengah Hari &amp; Jalur Jalan Kaki</h2>
-          <p class="section-head__lede">Lima rute yang sudah dikelompokkan per zona. Tekan “Tampilkan Rute di Peta” untuk menggambar urutan kunjungan.</p>
-        </header>
-        <div class="itinerary-list" id="itinerary-list"></div>
-      </div>
-    </section>
-
-    <!-- BUDGET -->
-    <section class="section section--alt" id="biaya">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="micro section-head__index">04 / Biaya</p>
-          <h2 class="section-head__title">Panduan Biaya &amp; Transportasi (SAR)</h2>
-          <p class="section-head__lede" id="budget-intro">Estimasi biaya masuk situs, transportasi, dan tips hemat anti-surge.</p>
-        </header>
-        <div id="budget-content"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <p class="micro">Jejak Sejarah Madinah · Panduan Umrah Mandiri</p>
-      <p class="site-footer__note">Data situs, koordinat, dan rujukan bersumber dari kronik Sirah &amp; sejarah lokal Madinah. Verifikasi jam buka di lokasi sebelum berangkat.</p>
-      <p class="site-footer__note">Peta &amp; ubin: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · Leaflet 1.9.4</p>
-    </div>
-  </footer>
-
-  <!-- Driver card modal -->
-  <dialog class="driver-card" id="driver-card" aria-labelledby="driver-card-title">
-    <div class="driver-card__inner">
-      <header class="driver-card__head">
-        <p class="micro" id="driver-card-title">Kartu Supir · بطاقة السائق</p>
-        <button type="button" class="driver-card__x" id="driver-card-close-x" aria-label="Tutup kartu supir">&times;</button>
-      </header>
-      <div class="driver-card__body" id="driver-card-body"></div>
-      <footer class="driver-card__foot">
-        <a class="btn btn--primary btn--block" id="driver-card-maps" href="#" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
-        <button type="button" class="btn btn--block btn--ghost" id="driver-card-close">Tutup</button>
-      </footer>
-    </div>
-  </dialog>
-
-  <div class="load-error" id="load-error" hidden role="alert">
-    <p class="load-error__title">Data situs gagal dimuat</p>
-    <p class="load-error__body" id="load-error-body">Kami tidak bisa membaca <code>./data/places.json</code>. Pastikan file data tersedia, lalu muat ulang halaman ini. Jika Anda membuka file langsung dari disk, jalankan server statis sederhana (mis. <code>python -m http.server</code>) agar browser mengizinkan permintaan data.</p>
-  </div>
-
-  <noscript>
-    <div class="wrap noscript-note">
-      <p>Panduan ini membutuhkan JavaScript untuk memuat data situs, peta, dan filter. Aktifkan JavaScript lalu muat ulang halaman.</p>
-    </div>
-  </noscript>
-
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script type="module" src="./js/app.js"></script>
+<body class="overflow-hidden bg-obsidian-900 text-stone-100 antialiased selection:bg-emerald-500/30">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
