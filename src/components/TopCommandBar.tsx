@@ -139,7 +139,7 @@ export function TopCommandBar({
               : 'glass-panel text-stone-700 dark:text-stone-200'
           }`}
         >
-          Semua (28)
+          Semua (34)
         </button>
         {ZONES.map((zone) => {
           const active = selectedZone === zone.id;

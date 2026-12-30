@@ -1,10 +1,10 @@
 import type { CostGuide } from '../types';
 
 export const COST_GUIDE: CostGuide = {
-  "intro": "Dari 28 situs dalam panduan ini, 25 di antaranya sepenuhnya gratis. Total biaya masuk yang realistis bila menyusuri seluruh zona hanya sekitar 69–74 SAR per orang: tiket Bustan Al-Mustazil ~19 SAR, Museum Dar Al-Madinah 25 SAR, dan museum bawah tanah As-Safiyyah 25–30 SAR (tamannya gratis). Anggaran terbesar justru ada di transportasi, bukan di tiket.",
+  "intro": "Dari 34 tempat dalam panduan ini (30 situs sejarah/museum + 4 kafe & belanja), 27 situs sejarah sepenuhnya gratis. Total biaya masuk yang realistis bila menyusuri seluruh zona hanya sekitar 69–74 SAR per orang: tiket Bustan Al-Mustazil ~19 SAR, Museum Dar Al-Madinah 25 SAR, dan museum bawah tanah As-Safiyyah 25–30 SAR (tamannya gratis). Anggaran terbesar justru ada di transportasi, bukan di tiket.",
   "entryFees": [
     {
-      "label": "25 dari 28 situs (masjid, sumur, medan Sirah)",
+      "label": "27 dari 30 situs sejarah & museum (masjid, sumur, medan Sirah, pameran manuskrip)",
       "cost": "Gratis",
       "note": "0 SAR — tanpa tiket, hanya perlu datang pada jam akses yang tepat"
     },

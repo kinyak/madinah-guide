@@ -202,7 +202,7 @@ export function WishlistTab({
                 onClick={onBrowseExplore}
                 className="min-h-[44px] rounded-xl bg-emerald-600 text-xs font-semibold text-white dark:bg-emerald-500 dark:text-obsidian-950 md:h-10 md:min-h-0"
               >
-                Pilih dari 28 Situs
+                Pilih dari 34 Situs
               </button>
               <button
                 type="button"

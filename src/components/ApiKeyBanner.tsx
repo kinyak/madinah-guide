@@ -18,7 +18,7 @@ export function ApiKeyBanner({ reason }: ApiKeyBannerProps) {
 
   const message =
     reason === 'missing'
-      ? 'Tambahkan VITE_GOOGLE_MAPS_API_KEY di file .env lokal atau GitHub Actions Secret. Katalog 28 situs, rute kurasi, dan panduan biaya SAR tetap dapat diakses penuh.'
+      ? 'Tambahkan VITE_GOOGLE_MAPS_API_KEY di file .env lokal atau GitHub Actions Secret. Katalog 34 tempat, rute kurasi, dan panduan biaya SAR tetap dapat diakses penuh.'
       : reason === 'auth_failed'
         ? 'Periksa apakah Maps JavaScript API, Places API (New), dan Directions API aktif di Google Cloud Console serta pembatasan HTTP referrer sudah mencakup domain ini.'
         : 'Periksa koneksi internet Anda lalu muat ulang halaman untuk memuat Google Vector Map.';

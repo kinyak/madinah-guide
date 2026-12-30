@@ -53,8 +53,8 @@ const routes = extractJsonBlock(routesSrc, 'CURATED_ROUTES');
 const costs = extractJsonBlock(costsSrc, 'COST_GUIDE');
 
 check(
-  '1. Exact data counts (28 sites, 5 zones, 4 categories, 5 curated routes)',
-  sites.length === 28 && zones.length === 5 && categories.length === 4 && routes.length === 5,
+  '1. Exact data counts (34 sites, 5 zones, 6 categories, 5 curated routes)',
+  sites.length === 34 && zones.length === 5 && categories.length === 6 && routes.length === 5,
   `sites=${sites.length}, zones=${zones.length}, categories=${categories.length}, routes=${routes.length}`
 );
 
@@ -70,7 +70,7 @@ const badCoords = sites.filter(
     !s.transliteration
 );
 check(
-  '2. Valid Medina coordinates + Arabic script & transliteration on all 28 sites',
+  '2. Valid Medina coordinates + Arabic script & transliteration on all 34 sites',
   badCoords.length === 0,
   badCoords.map((s) => s.id).join(', ')
 );

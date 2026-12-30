@@ -1,7 +1,55 @@
 import { motion } from 'framer-motion';
-import { Check, Footprints, Plus, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  Check,
+  Coffee,
+  Droplets,
+  Footprints,
+  Landmark,
+  Mountain,
+  Plus,
+  RotateCcw,
+  ShoppingBag,
+  Sparkles,
+  Building2,
+} from 'lucide-react';
 import { CATEGORIES, ZONE_BY_ID } from '../data/sites';
 import type { CategoryId, Site } from '../types';
+
+const CATEGORY_STYLE: Record<
+  CategoryId,
+  { icon: typeof Coffee; activeClass: string; idleAccent: string }
+> = {
+  mosque: {
+    icon: Landmark,
+    activeClass: 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-obsidian-950',
+    idleAccent: 'text-emerald-700 dark:text-emerald-400',
+  },
+  well_oasis: {
+    icon: Droplets,
+    activeClass: 'bg-teal-600 text-white dark:bg-teal-400 dark:text-obsidian-950',
+    idleAccent: 'text-teal-700 dark:text-teal-400',
+  },
+  sirah_battle: {
+    icon: Mountain,
+    activeClass: 'bg-amber-700 text-white dark:bg-champagne-400 dark:text-obsidian-950',
+    idleAccent: 'text-amber-700 dark:text-champagne-400',
+  },
+  ottoman_museum: {
+    icon: Building2,
+    activeClass: 'bg-yellow-700 text-white dark:bg-amber-400 dark:text-obsidian-950',
+    idleAccent: 'text-yellow-700 dark:text-amber-300',
+  },
+  cafe_culinary: {
+    icon: Coffee,
+    activeClass: 'bg-orange-700 text-white dark:bg-orange-400 dark:text-obsidian-950',
+    idleAccent: 'text-orange-700 dark:text-orange-300',
+  },
+  shopping_souvenir: {
+    icon: ShoppingBag,
+    activeClass: 'bg-violet-700 text-white dark:bg-violet-400 dark:text-obsidian-950',
+    idleAccent: 'text-violet-700 dark:text-violet-300',
+  },
+};
 
 interface SiteListTabProps {
   sites: Site[];
@@ -74,21 +122,27 @@ export function SiteListTab({
           >
             Semua
           </button>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => onSelectCategory(cat.id)}
-              aria-pressed={selectedCategory === cat.id}
-              className={`min-h-[44px] shrink-0 rounded-full px-3.5 text-xs font-semibold transition-colors md:min-h-0 md:h-8 md:px-3 ${
-                selectedCategory === cat.id
-                  ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-obsidian-950'
-                  : 'border border-stone-900/10 bg-white/60 text-stone-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-300 dark:hover:bg-white/10'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const style = CATEGORY_STYLE[cat.id];
+            const Icon = style.icon;
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onSelectCategory(cat.id)}
+                aria-pressed={active}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors md:min-h-0 md:h-8 md:px-3 ${
+                  active
+                    ? style.activeClass
+                    : 'border border-stone-900/10 bg-white/60 text-stone-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-stone-300 dark:hover:bg-white/10'
+                }`}
+              >
+                <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? '' : style.idleAccent}`} />
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">

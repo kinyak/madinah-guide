@@ -10,6 +10,10 @@ const CATEGORY_GLYPH: Record<Site['category'], string> = {
     '<path d="M16 38l10-15 6 8 5-7 11 14H16z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
   ottoman_museum:
     '<path d="M20 38V25c0-6 5.5-10.5 12-12 6.5 1.5 12 6 12 12v13M26 38V28a6 6 0 0 1 12 0v10M16 38h32" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  cafe_culinary:
+    '<path d="M20 24h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-9zm18 2h3a3 3 0 0 1 0 6h-3M25 18v3m6-3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  shopping_souvenir:
+    '<path d="M21 24h22l-2 15H23l-2-15zm5 0v-3a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
 };
 
 const svgCache = new Map<string, string>();

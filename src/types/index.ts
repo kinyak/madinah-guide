@@ -1,6 +1,12 @@
 export type ZoneId = 'zone-1' | 'zone-2' | 'zone-3' | 'zone-4' | 'zone-5';
 
-export type CategoryId = 'mosque' | 'well_oasis' | 'sirah_battle' | 'ottoman_museum';
+export type CategoryId =
+  | 'mosque'
+  | 'well_oasis'
+  | 'sirah_battle'
+  | 'ottoman_museum'
+  | 'cafe_culinary'
+  | 'shopping_souvenir';
 
 export type AccessStatus =
   | 'open'
@@ -79,6 +85,8 @@ export interface Site {
   hadithEvidence: CitationItem[];
   sirahSources: CitationItem[];
   adabNotes: string[];
+  address?: string;
+  website?: string;
 }
 
 export interface CuratedRoute {

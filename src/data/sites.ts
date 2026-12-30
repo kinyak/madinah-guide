@@ -78,6 +78,14 @@ export const CATEGORIES: Category[] = [
   {
     "id": "ottoman_museum",
     "label": "Utsmaniyah & Museum"
+  },
+  {
+    "id": "cafe_culinary",
+    "label": "Kafe & Kuliner"
+  },
+  {
+    "id": "shopping_souvenir",
+    "label": "Belanja & Oleh-Oleh"
   }
 ];
 
@@ -1344,6 +1352,234 @@ export const SITES: Site[] = [
       "Bawa jaket tipis karena ruang bawah tanah ber-AC dingin.",
       "Datang di luar jam Ramadhan malam bila ingin suasana lebih tenang; Jumat baru buka pukul 13.00."
     ]
+  },
+  {
+    "id": "half-million-haram",
+    "index": "29",
+    "zoneId": "zone-1",
+    "category": "cafe_culinary",
+    "nameId": "Half Million MADINAH Haram",
+    "arabic": "هاف مليون — الحرم",
+    "transliteration": "Half Million al-Ḥaram",
+    "era": "Kuliner Modern Madinah",
+    "lat": 24.4674312,
+    "lng": 39.6055692,
+    "distanceFromHaram": "~550 m barat Masjid Nabawi (Al Salam)",
+    "walkingFromHaram": true,
+    "costType": "paid",
+    "costLabel": "Kafe (~15–25 SAR)",
+    "costSar": 20,
+    "accessStatus": "open",
+    "accessBadge": "Buka 24 Jam · Jalan Kaki",
+    "hours": "Buka 24 jam setiap hari; alamat: Al salam, Madinah 42311.",
+    "bestTime": "Bakda Subuh untuk kopi hangat atau malam hari setelah Isya.",
+    "summary": "Kedai kopi spesialti asal Saudi yang buka 24 jam dalam jarak jalan kaki singkat di sisi barat Masjid Nabawi.",
+    "history": "Half Million adalah salah satu jaringan kedai kopi spesialti paling populer di Arab Saudi yang dikenal dengan racikan kopi Arab, V60, iced Spanish latte, dan kudapan manis modern. Cabang Al Salam di sekitar kawasan Masjid Nabawi menjadi tempat singgah favorit jemaah mandiri untuk beristirahat sejenak setelah menyusuri situs-situs Zona 1 seperti Saqifah Bani Sa'idah dan Masjid Al-Ghamamah.\n\nKarena beroperasi 24 jam penuh, tempat ini sangat praktis sebagai titik jeda bakda Subuh sebelum suhu Madinah naik, maupun untuk duduk santai meninjau catatan perjalanan setelah shalat Isya tanpa perlu naik taksi.",
+    "hadithEvidence": [],
+    "sirahSources": [
+      {
+        "source": "Direktori Kuliner Kawasan Haram Madinah",
+        "note": "Lokasi cabang resmi Half Million di distrik Al Salam dalam radius jalan kaki dari pelataran barat Masjid Nabawi."
+      }
+    ],
+    "adabNotes": [
+      "Antrean bisa cukup ramai tepat setelah bubaran shalat Isya dan Subuh.",
+      "Tersedia pembayaran nontunai (Apple Pay / kartu debit & kredit internasional).",
+      "Jaga ketenangan dan kebersihan meja agar jemaah lain juga nyaman beristirahat."
+    ],
+    "address": "Al salam, Madinah 42311",
+    "website": "https://halfm.sa/"
+  },
+  {
+    "id": "furni-chai-karak",
+    "index": "30",
+    "zoneId": "zone-1",
+    "category": "cafe_culinary",
+    "nameId": "Furni by chai karak",
+    "arabic": "فرني باي شاي كرك",
+    "transliteration": "Furnī by Chāy Karak",
+    "era": "Kuliner Modern Madinah",
+    "lat": 24.4729476,
+    "lng": 39.6089039,
+    "distanceFromHaram": "~650 m barat laut Masjid Nabawi (Bada'ah)",
+    "walkingFromHaram": true,
+    "costType": "paid",
+    "costLabel": "Kafe (~10–25 SAR)",
+    "costSar": 18,
+    "accessStatus": "open",
+    "accessBadge": "Buka 24 Jam · Jalan Kaki",
+    "hours": "Buka 24 jam setiap hari; alamat: Abu Ubaidah ibn al-Jarrah, Bada'ah, Madinah 42311.",
+    "bestTime": "Pagi setelah ziarah Zona 1 atau malam hari untuk teh karak hangat.",
+    "summary": "Kedai teh karak berempah kapulaga dan roti panggang hangat yang buka 24 jam di koridor jalan kaki barat laut Masjid Nabawi.",
+    "history": "Furni by chai karak memadukan tradisi teh karak khas Teluk—teh hitam pekat yang dimasak bersama susu evaporasi dan kapulaga—dengan aneka roti panggang (chapati, pastry, dan sandwich hangat) yang baru keluar dari oven. Lokasinya di Jalan Abu Ubaidah ibn al-Jarrah, kawasan Bada'ah, mudah dijangkau dengan berjalan kaki dari sisi utara-barat Masjid Nabawi.\n\nTempat ini cocok disisipkan sebagai perhentian sarapan ringan selepas Subuh atau camilan malam yang ramah kantong dibandingkan restoran hotel di sekitar pelataran utama.",
+    "hadithEvidence": [],
+    "sirahSources": [
+      {
+        "source": "Direktori Kuliner Kawasan Bada'ah Madinah",
+        "note": "Cabang Furni by chai karak di Jl. Abu Ubaidah ibn al-Jarrah, dapat dijangkau jalan kaki dari Masjid Nabawi."
+      }
+    ],
+    "adabNotes": [
+      "Pesan teh karak dengan tingkat gula sesuai selera (bisa minta less sugar).",
+      "Siapkan pecahan SAR kecil atau kartu pembayaran nirsentuh.",
+      "Bagus dipadukan dengan rute jalan kaki pagi menuju Saqifah Bani Sa'idah atau Masjid Al-Sajdah."
+    ],
+    "address": "Abu Ubaidah ibn al-Jarrah, Bada'ah, Madinah 42311",
+    "website": "http://www.furni.cafe/"
+  },
+  {
+    "id": "karak-express-taiba",
+    "index": "31",
+    "zoneId": "zone-1",
+    "category": "cafe_culinary",
+    "nameId": "KARAK Express | Taiba Center Outlet",
+    "arabic": "كرك إكسبريس — مركز طيبة",
+    "transliteration": "Karak Express — Markaz Ṭaybah",
+    "era": "Kuliner Cepat Saji Madinah",
+    "lat": 24.4716685,
+    "lng": 39.6104113,
+    "distanceFromHaram": "~500 m utara-barat Masjid Nabawi (Taiba Center)",
+    "walkingFromHaram": true,
+    "costType": "paid",
+    "costLabel": "Kafe (~8–18 SAR)",
+    "costSar": 12,
+    "accessStatus": "open",
+    "accessBadge": "06.00–03.00 · Jalan Kaki",
+    "hours": "Buka setiap hari pukul 06.00–03.00; alamat: Taiba Center, Mus'ab bin Umair St, Bada'ah, Madinah 42311.",
+    "bestTime": "Pagi hari (06.30–09.00) atau larut malam seusai ibadah di Nabawi.",
+    "summary": "Gerai cepat saji teh karak dan kudapan ringan di Taiba Center, hanya beberapa menit berjalan kaki dari pelataran utara Masjid Nabawi.",
+    "history": "Terletak di dalam kawasan komersial Taiba Center di Jalan Mus'ab bin Umair, KARAK Express menjadi pilihan praktis bagi jemaah yang ingin menikmati segelas teh karak hangat, kopi, atau roti isi cepat tanpa menunggu lama. Letaknya yang sangat dekat dengan sisi utara Masjid Nabawi menjadikannya titik singgah ideal sebelum atau sesudah ziarah jalan kaki.\n\nDengan jam operasional panjang dari pukul 06.00 pagi hingga 03.00 dini hari, gerai ini memudahkan pelancong mandiri mendapatkan minuman hangat hampir di setiap jendela waktu di antara shalat fardhu.",
+    "hadithEvidence": [],
+    "sirahSources": [
+      {
+        "source": "Direktori Kawasan Komersial Taiba Center",
+        "note": "Gerai KARAK Express di Taiba Center, Jl. Mus'ab bin Umair, distrik Bada'ah."
+      }
+    ],
+    "adabNotes": [
+      "Tutup singkat pada jam 03.00–06.00 dini hari; periksa waktu bila berencana datang menjelang Subuh.",
+      "Pelayanan cepat bergaya grab-and-go; sangat cocok bila ingin lanjut berjalan kaki.",
+      "Buang gelas sekali pakai pada tempat sampah yang tersedia di koridor Taiba Center."
+    ],
+    "address": "Taiba Center, Mus'ab bin Umair St, Bada'ah, Madinah 42311"
+  },
+  {
+    "id": "bariq-alshamil",
+    "index": "32",
+    "zoneId": "zone-2",
+    "category": "shopping_souvenir",
+    "nameId": "Bariq Alshamil Company",
+    "arabic": "شركة بريق الشامل",
+    "transliteration": "Sharikat Barīq al-Shāmil",
+    "era": "Belanja Hemat Madinah",
+    "lat": 24.4465617,
+    "lng": 39.6164492,
+    "distanceFromHaram": "~2,4 km selatan Nabawi (dekat Masjid Al-Jum'ah)",
+    "walkingFromHaram": false,
+    "costType": "paid",
+    "costLabel": "Belanja Oleh-Oleh",
+    "costSar": 0,
+    "accessStatus": "open",
+    "accessBadge": "Sabtu–Kamis 08.00–02.00",
+    "hours": "Sabtu–Kamis 08.00–02.00 · Jumat 14.00–02.00; alamat: Al Jumuah, Madinah 42316.",
+    "bestTime": "Sore atau malam hari setelah menyusuri Koridor Quba & Masjid Al-Jum'ah.",
+    "summary": "Toko grosir dan ritel serba ada yang ramah kantong di koridor Al-Jumuah/Quba untuk belanja oleh-oleh dan kebutuhan harian tanpa harga turis Haram.",
+    "history": "Bariq Alshamil Company berlokasi di kawasan Al Jumuah—hanya beberapa langkah dari Masjid Al-Jum'ah pada koridor selatan menuju Quba. Tempat ini dikenal oleh warga lokal dan jemaah mandiri sebagai pusat belanja oleh-oleh, perlengkapan ibadah, parfum, sajadah, serta barang rumah tangga dengan harga tetap yang jauh lebih bersahabat dibandingkan kios-kios di pinggir pelataran utama.\n\nMenempatkannya di akhir rute Zona 2 (seusai mengunjungi Masjid Quba, kebun-kebun Al-Awali, dan Masjid Al-Jum'ah) membuat agenda belanja oleh-oleh menyatu mulus tanpa memakan waktu ibadah di Masjid Nabawi.",
+    "hadithEvidence": [],
+    "sirahSources": [
+      {
+        "source": "Direktori Ritel Kawasan Al Jumuah Madinah",
+        "note": "Lokasi Bariq Alshamil Company di distrik Al Jumuah, berdekatan dengan Masjid Al-Jum'ah di koridor selatan Quba."
+      }
+    ],
+    "adabNotes": [
+      "Pada hari Jumat baru buka pukul 14.00 (seusai shalat Jumat).",
+      "Bawa tas lipat sendiri dan perhatikan batas bagasi maskapai saat membeli oleh-oleh.",
+      "Pesan Uber/Careem pulang ke hotel setelah belanja agar tidak perlu menjinjing belanjaan jauh-jauh."
+    ],
+    "address": "Al Jumuah, Madinah 42316"
+  },
+  {
+    "id": "rare-manuscripts-museum",
+    "index": "33",
+    "zoneId": "zone-1",
+    "category": "ottoman_museum",
+    "nameId": "Rare Manuscripts Museum (معرض الحرمين الشريفين)",
+    "arabic": "معرض الحرمين الشريفين للمخطوطات النادرة",
+    "transliteration": "Ma'raḍ al-Ḥaramayn al-Sharīfayn lil-Makhṭūṭāt al-Nādirah",
+    "era": "Khazanah Manuskrip Islam & Haramain",
+    "lat": 24.4661879,
+    "lng": 39.6115856,
+    "distanceFromHaram": "~150 m sisi selatan Masjid Nabawi (Al Haram)",
+    "walkingFromHaram": true,
+    "costType": "free",
+    "costLabel": "Gratis",
+    "costSar": 0,
+    "accessStatus": "booking_check",
+    "accessBadge": "Sabtu–Kamis 08.00–20.30 · Jumat Tutup",
+    "hours": "Sabtu–Kamis 08.00–20.30 · Jumat tutup; alamat: Al Haram, Madinah 42311.",
+    "bestTime": "Pagi (08.30–11.00) atau siang hari saat di luar panas terik.",
+    "summary": "Pameran resmi manuskrip langka Al-Qur'an dan khazanah keilmuan Dua Tanah Suci di pelataran Masjid Nabawi, gratis dan bisa ditempuh jalan kaki.",
+    "history": "Berada tepat di kawasan Al Haram dekat Masjid Nabawi dan dikelola di bawah otoritas resmi pengurusan Dua Tanah Suci (wmn.gov.sa), pameran ini menampilkan koleksi manuskrip langka Al-Qur'an dari berbagai abad, naskah tafsir dan hadis klasik, kaligrafi bersejarah, serta dokumentasi pelestarian warisan intelektual Madinah.\n\nBagi pencinta sejarah yang ingin melihat langsung evolusi aksara Arab, iluminasi mushaf kuno, dan tradisi perpustakaan Masjid Nabawi tanpa harus keluar jauh dari kawasan Haram, ruang pameran ber-AC ini adalah salah satu perhentian paling bernilai dan tenang di Zona 1.",
+    "hadithEvidence": [],
+    "sirahSources": [
+      {
+        "source": "Otoritas Umum Urusan Dua Masjid Suci (wmn.gov.sa)",
+        "note": "Dokumentasi koleksi manuskrip langka dan arsip warisan keilmuan Masjid Nabawi."
+      }
+    ],
+    "adabNotes": [
+      "Masuk gratis untuk pengunjung perorangan; periksa apakah perlu registrasi singkat di pintu masuk atau portal wmn.gov.sa saat musim ramai.",
+      "Tutup pada hari Jumat; rencanakan kunjungan antara Sabtu hingga Kamis.",
+      "Matikan lampu kilat (flash) kamera jika fotografi diperbolehkan, dan jangan menyentuh etalase kaca manuskrip."
+    ],
+    "address": "Al Haram, Madinah 42311",
+    "website": "http://wmn.gov.sa/"
+  },
+  {
+    "id": "masjid-al-fath",
+    "index": "34",
+    "zoneId": "zone-4",
+    "category": "mosque",
+    "nameId": "Al Fath Mosque (Masjid Al-Fath)",
+    "arabic": "مسجد الفتح",
+    "transliteration": "Masjid al-Fatḥ",
+    "era": "Masa Kenabian — Perang Khandaq (5 H / 627 M)",
+    "lat": 24.4778394,
+    "lng": 39.5956106,
+    "distanceFromHaram": "~1,9 km barat laut Masjid Nabawi (kawasan Khandaq)",
+    "walkingFromHaram": false,
+    "costType": "free",
+    "costLabel": "Gratis",
+    "costSar": 0,
+    "accessStatus": "open",
+    "accessBadge": "Gratis · Buka 24 Jam",
+    "hours": "Kawasan bukit & eksterior terbuka 24 jam; alamat: Al Fath, 7191 - حي - 3380, Madinah 42312.",
+    "bestTime": "Bakda Subuh (06.00–08.00) atau menjelang Ashar agar teduh saat menaiki anak tangga batu.",
+    "summary": "Masjid bersejarah terbesar di gugusan Sab'ah Masajid di lereng Jabal Sala', tempat pos komando dan doa kemenangan Rasulullah ﷺ pada Perang Khandaq (5 H).",
+    "history": "Masjid Al-Fath berdiri di atas punggung batu lereng barat Jabal Sala' (Gunung Sila'), menghadap langsung ke lembah tempat kaum muslimin menggali parit pertahanan pada Perang Khandaq (Perang Ahzab, Syawal 5 H / 627 M). Di titik tinggi inilah tenda komando Rasulullah ﷺ dipasang agar dapat memantau pergerakan pasukan koalisi Quraisy dan sekutunya di seberang parit.\n\nDalam riwayat Jabir bin Abdillah RA, Rasulullah ﷺ memanjatkan doa memohon pertolongan Allah di tempat ini selama tiga hari berturut-turut—Senin, Selasa, dan Rabu—hingga kabar gembira kemenangan turun pada hari Rabu di antara Dzuhur dan Ashar, sehingga masjid ini dinamai Al-Fath ('Kemenangan'). Bangunan awalnya dipugar oleh Umar bin Abdul Aziz, lalu dibangun ulang pada era Utsmaniyah dan dipelihara hingga kini sebagai titik utama kawasan Sab'ah Masajid, berjarak hanya ~600 meter di utara Gua Bani Haram.",
+    "hadithEvidence": [
+      {
+        "source": "Musnad Ahmad & Al-Adab al-Mufrad (Al-Bukhari)",
+        "note": "Riwayat Jabir bin Abdillah RA tentang Rasulullah ﷺ berdoa di Masjid Al-Fath selama tiga hari (Senin–Rabu) pada Perang Ahzab hingga doa beliau dikabulkan di antara Dzuhur dan Ashar hari Rabu (sanadnya dinilai hasan oleh sebagian ahli hadis)."
+      }
+    ],
+    "sirahSources": [
+      {
+        "source": "Sirah Ibn Hisham",
+        "note": "Kronologi penggalian parit di sisi utara-barat Madinah dan posisi pasukan muslimin di kaki Jabal Sala' pada Perang Khandaq (5 H)."
+      },
+      {
+        "source": "Wafa' al-Wafa (Al-Samhudi) & Tarikh al-Madinah (Ibn Shabbah)",
+        "note": "Penetapan letak Masjid Al-Fath sebagai masjid utama di gugusan Sab'ah Masajid serta catatan pemugarannya sejak masa Umar bin Abdul Aziz."
+      }
+    ],
+    "adabNotes": [
+      "Gunakan alas kaki yang nyaman dan antiselip untuk menaiki tangga batu menuju pelataran masjid di lereng bukit.",
+      "Tidak ada ibadah ritual khusus yang diwajibkan secara eksklusif di gugusan Sab'ah Masajid; niatkan ziarah sejarah untuk merenungi keteguhan Perang Khandaq.",
+      "Sangat mudah dipadukan dalam satu kunjungan singkat dengan Gua Bani Haram (~600 m di selatan) dan Masjid Al-Qiblatain di Zona 4."
+    ],
+    "address": "Al Fath, 7191 - حي - 3380, Madinah 42312"
   }
 ];
 

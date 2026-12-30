@@ -55,10 +55,9 @@ export async function fetchSitePhotoFromPlaces(site: Site): Promise<string | nul
       return null;
     }
 
-    const queries = [
-      `${site.arabic} المدينة المنورة`,
-      `${site.nameId} Madinah`,
-    ];
+    const queries = site.address
+      ? [`${site.nameId}, ${site.address}`, `${site.arabic} المدينة المنورة`]
+      : [`${site.arabic} المدينة المنورة`, `${site.nameId} Madinah`];
 
     for (const textQuery of queries) {
       const result = await PlaceCtor.searchByText({

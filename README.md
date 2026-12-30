@@ -1,6 +1,6 @@
 # Jejak Sejarah Madinah — Spatial Umrah Companion
 
-Full-viewport (`100vw × 100dvh`) interactive map application for exploring 28 historically grounded Sirah, Sahabah, and Ottoman-era sites in Medina across 5 proximity zones, 5 curated routes, custom wishlist routing, and a transparent SAR budget guide.
+Full-viewport (`100vw × 100dvh`) interactive map application for exploring 34 curated Sirah, Sahabah, Ottoman-era, cafe, and shopping places in Medina across 5 proximity zones, 5 curated routes, custom wishlist routing, and a transparent SAR budget guide.
 
 ## Stack
 - **React 18 + Vite 6 + TypeScript + Tailwind CSS + Framer Motion**
